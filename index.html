@@ -3711,7 +3711,8 @@ window.PROGRAM_JIHAD_CONFIG = {
       const onMessage = function (event) {
         const message = event.data;
         if (!message || message.type !== 'PROGRAM_JIHAD_API' || !message.payload || message.payload.requestId !== requestId) return;
-        if (event.source && event.source !== iframe.contentWindow) return;
+        // Apps Script HtmlService dapat mengirim postMessage dari iframe perantara Google.
+        // Validasi requestId unik di bawah ini sudah mengikat balasan ke permintaan yang benar.
         const response = message.payload;
         if (response.success) finish(null, response.data);
         else finish(new Error(response.error || 'Terjadi kesalahan pada server.'));
