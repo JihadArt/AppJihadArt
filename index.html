@@ -3833,6 +3833,48 @@ button{touch-action:manipulation}
 @media(prefers-reduced-motion:reduce){.page,.anggota-table tbody tr{animation:none!important;transition:none!important}}
 </style>
 
+
+<style id="jihadart-member-cards-and-scroll-fix">
+html,body{height:auto!important;min-height:100%!important;overflow-x:hidden!important;overflow-y:auto!important}
+body{position:relative!important;overscroll-behavior-y:auto!important}
+#appPage,.page,.page.active,main.container{height:auto!important;max-height:none!important;overflow:visible!important}
+.page.active{display:block!important}
+.anggota-page{padding-top:24px!important}
+.anggota-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}
+.anggota-title{font-size:clamp(21px,3vw,29px)!important;font-weight:850!important;letter-spacing:-.7px;color:#103d2e}
+.anggota-count{margin-top:5px;color:#728078;font-size:12px;font-weight:650}
+.anggota-actions{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+.anggota-search{min-height:46px!important;min-width:min(260px,100%)!important;border:1px solid #dce8e0!important;border-radius:13px!important;padding:0 14px!important;background:#fff!important}
+.anggota-add-btn,.anggota-refresh-btn{min-height:44px!important;border-radius:12px!important;padding:0 14px!important;font-weight:800!important}
+.anggota-card{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+.anggota-table-wrap.anggota-card-grid-wrap{display:block;width:100%;max-width:none!important;overflow:visible!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+.anggota-cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,285px),1fr));gap:14px;width:100%}
+.anggota-profile-card{appearance:none;width:100%;min-width:0;display:flex;align-items:center;gap:14px;text-align:left;padding:17px 16px;border:1px solid #e2ebe5;border-radius:19px;background:linear-gradient(145deg,#fff,#fbfdfb);box-shadow:0 5px 18px rgba(6,78,59,.055);color:#172720;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.anggota-profile-card:hover{transform:translateY(-2px);border-color:#a8d5bb;box-shadow:0 12px 28px rgba(6,78,59,.11)}
+.anggota-card-avatar-wrap{width:58px;height:58px;flex:0 0 58px;display:grid;place-items:center;border-radius:17px;background:#e8f5ed;overflow:hidden}
+.anggota-card-avatar{width:100%;height:100%;object-fit:cover}
+.anggota-card-avatar-fallback{width:100%;height:100%;display:grid;place-items:center;font-size:25px;color:#0b6848;background:linear-gradient(145deg,#e4f5e9,#ccebd8)}
+.anggota-card-info{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+.anggota-card-name{font-size:14px;line-height:1.35;font-weight:850;color:#163b2d;overflow-wrap:anywhere}
+.anggota-card-role{font-size:11px;font-weight:750;color:#087653}
+.anggota-card-npa{font-size:10px;color:#849189;font-weight:650}
+.anggota-card-arrow{font-size:27px;line-height:1;color:#9aaca1;padding-left:3px}
+.anggota-empty{padding:35px 15px!important;border:1px dashed #cbdcd1;border-radius:18px;background:#fff;color:#718078;text-align:center}
+@media(max-width:650px){
+ body{padding-bottom:calc(88px + env(safe-area-inset-bottom))!important}
+ .container{padding-bottom:34px!important}
+ .anggota-page{padding:18px 13px 36px!important}
+ .anggota-toolbar{align-items:stretch;gap:12px;margin-bottom:15px}
+ .anggota-title-wrap{width:100%}
+ .anggota-actions{display:grid;grid-template-columns:1fr 1fr;width:100%}
+ .anggota-search{grid-column:1/-1;width:100%;min-width:0!important}
+ .anggota-add-btn,.anggota-refresh-btn{width:100%;font-size:10px!important;padding:0 8px!important}
+ .anggota-cards-grid{grid-template-columns:1fr;gap:10px}
+ .anggota-profile-card{padding:14px;border-radius:16px}
+ .anggota-card-avatar-wrap{width:54px;height:54px;flex-basis:54px;border-radius:15px}
+}
+</style>
+
 </head>
 
 <body>
@@ -4636,11 +4678,8 @@ button{touch-action:manipulation}
             ⏳ Memuat data anggota...
           </div>
 
-          <div id="anggotaTableWrap" class="anggota-table-wrap" style="display:none">
-            <table class="anggota-table">
-              <thead id="anggotaTableHead"></thead>
-              <tbody id="anggotaTableBody"></tbody>
-            </table>
+          <div id="anggotaTableWrap" class="anggota-table-wrap anggota-card-grid-wrap" style="display:none">
+            <div id="anggotaCardsGrid" class="anggota-cards-grid"></div>
           </div>
 
           <div id="anggotaEmpty" class="anggota-empty" style="display:none">
@@ -7613,129 +7652,65 @@ button{touch-action:manipulation}
 
 
     function renderAnggota() {
-
       const tableWrap = document.getElementById('anggotaTableWrap');
       const empty = document.getElementById('anggotaEmpty');
       const error = document.getElementById('anggotaError');
-      const head = document.getElementById('anggotaTableHead');
-      const body = document.getElementById('anggotaTableBody');
+      const grid = document.getElementById('anggotaCardsGrid');
       const count = document.getElementById('anggotaCount');
-
-      if (!tableWrap || !empty || !head || !body) return;
-
+      if (!tableWrap || !empty || !grid) return;
       if (error) error.style.display = 'none';
-      head.innerHTML = '';
-      body.innerHTML = '';
-
-      // Jangan render data anggota tanpa sesi login.
+      grid.innerHTML = '';
       if (!currentUser || !currentUser.sessionToken) {
-        tableWrap.style.display = 'none';
-        empty.style.display = 'block';
+        tableWrap.style.display = 'none'; empty.style.display = 'block';
         empty.textContent = '🔒 Login diperlukan untuk melihat Data Anggota.';
         if (count) count.textContent = 'Login diperlukan';
         return;
       }
-
       const rows = Array.isArray(anggotaData.rows) ? anggotaData.rows : [];
-
       if (!rows.length) {
-        tableWrap.style.display = 'none';
-        empty.style.display = 'block';
+        tableWrap.style.display = 'none'; empty.style.display = 'block';
+        empty.textContent = 'Belum ada data anggota.';
         if (count) count.textContent = '0 anggota';
         return;
       }
-
       const searchInput = document.getElementById('anggotaSearch');
-      const keyword = searchInput
-        ? String(searchInput.value || '').trim().toLowerCase()
-        : '';
-
+      const keyword = searchInput ? String(searchInput.value || '').trim().toLowerCase() : '';
       const filteredRows = rows.filter(function(row) {
-        if (!keyword) return true;
-        const nama = String(row[0] || '').toLowerCase();
-        const npa = String(row[1] || '').toLowerCase();
-        return nama.includes(keyword) || npa.includes(keyword);
+        return !keyword || [row[0], row[1], row[6], row[4], row[5]]
+          .some(function(v){ return String(v || '').toLowerCase().includes(keyword); });
       });
-
       if (!filteredRows.length) {
-        tableWrap.style.display = 'none';
-        empty.style.display = 'block';
-        empty.textContent = 'Tidak ada anggota yang cocok.';
+        tableWrap.style.display = 'none'; empty.style.display = 'block';
+        empty.textContent = 'Tidak ada anggota yang cocok dengan pencarian.';
         if (count) count.textContent = 'Tidak ditemukan';
         return;
       }
-
-      const headerRow = document.createElement('tr');
-      ['No', 'Foto', 'Nama', 'NPA'].forEach(function(header, index) {
-        const th = document.createElement('th');
-        th.textContent = header;
-        if (index === 0 || index === 1) th.style.textAlign = 'center';
-        headerRow.appendChild(th);
-      });
-      head.appendChild(headerRow);
-
-      filteredRows.forEach(function(row, index) {
-        const tr = document.createElement('tr');
-
-        const no = document.createElement('td');
-        no.className = 'anggota-number';
-        no.textContent = index + 1;
-        tr.appendChild(no);
-
-        const fotoTd = document.createElement('td');
-        fotoTd.className = 'anggota-photo-cell';
-        const fotoUrl = String(row[7] || '').trim();
-        if (fotoUrl) {
-          const img = document.createElement('img');
-          img.className = 'anggota-photo-thumb anggota-photo-clickable';
-          img.src = fotoUrl;
-          img.onclick = function() {
-            if (!currentUser) { openLogin(); return; }
-            openAnggotaPhotoViewer(fotoUrl, row[0]);
+      filteredRows.forEach(function(row) {
+        const card = document.createElement('button');
+        card.type = 'button'; card.className = 'anggota-profile-card';
+        card.setAttribute('aria-label', 'Lihat detail ' + String(row[0] || 'anggota'));
+        card.onclick = function(){ openAnggotaDetail(row); };
+        const photoWrap = document.createElement('span'); photoWrap.className = 'anggota-card-avatar-wrap';
+        const photoUrl = String(row[7] || '').trim();
+        if (photoUrl) {
+          const img = document.createElement('img'); img.className = 'anggota-card-avatar';
+          img.src = photoUrl; img.alt = ''; img.onerror = function(){
+            const fallback = document.createElement('span'); fallback.className='anggota-card-avatar-fallback'; fallback.textContent='👤'; img.replaceWith(fallback);
           };
-          img.alt = String(row[0] || 'Foto anggota');
-          img.onerror = function() {
-            const emptyFoto = document.createElement('span');
-            emptyFoto.className = 'anggota-photo-empty';
-            emptyFoto.textContent = '👤';
-            img.replaceWith(emptyFoto);
-          };
-          fotoTd.appendChild(img);
+          photoWrap.appendChild(img);
         } else {
-          const emptyFoto = document.createElement('span');
-          emptyFoto.className = 'anggota-photo-empty';
-          emptyFoto.textContent = '👤';
-          fotoTd.appendChild(emptyFoto);
+          const fallback = document.createElement('span'); fallback.className='anggota-card-avatar-fallback'; fallback.textContent='👤'; photoWrap.appendChild(fallback);
         }
-        tr.appendChild(fotoTd);
-
-        const namaTd = document.createElement('td');
-        const namaBtn = document.createElement('button');
-        namaBtn.type = 'button';
-        namaBtn.className = 'anggota-name-btn';
-        namaBtn.textContent = String(row[0] || '-').trim() || '-';
-        namaBtn.onclick = function() {
-          if (!currentUser) { openLogin(); return; }
-          openAnggotaDetail(row);
-        };
-        namaTd.appendChild(namaBtn);
-        tr.appendChild(namaTd);
-
-        const npaTd = document.createElement('td');
-        npaTd.textContent = String(row[1] || '-').trim() || '-';
-        tr.appendChild(npaTd);
-
-        body.appendChild(tr);
+        const info = document.createElement('span'); info.className='anggota-card-info';
+        const name = document.createElement('strong'); name.className='anggota-card-name'; name.textContent=String(row[0] || 'Nama belum diisi');
+        const role = document.createElement('span'); role.className='anggota-card-role'; role.textContent=String(row[6] || 'Anggota');
+        const npa = document.createElement('span'); npa.className='anggota-card-npa'; npa.textContent='NPA · ' + (String(row[1] || '-'));
+        info.append(name, role, npa);
+        const arrow = document.createElement('span'); arrow.className='anggota-card-arrow'; arrow.textContent='›';
+        card.append(photoWrap, info, arrow); grid.appendChild(card);
       });
-
-      tableWrap.style.display = 'block';
-      empty.style.display = 'none';
-      if (count) {
-        count.textContent = keyword
-          ? filteredRows.length + ' dari ' + rows.length + ' anggota'
-          : rows.length + ' anggota';
-        if (!currentUser) count.textContent += ' • VIEW ONLY';
-      }
+      tableWrap.style.display='block'; empty.style.display='none';
+      if (count) count.textContent = keyword ? filteredRows.length + ' dari ' + rows.length + ' anggota' : rows.length + ' anggota terdaftar';
     }
 
     let anggotaDetailRow = null;
