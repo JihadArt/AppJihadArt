@@ -43,6 +43,18 @@
  .toast{bottom:calc(76px + env(safe-area-inset-bottom));left:12px;right:12px}
 }
 @media(max-width:360px){.crumb{font-size:8px}.crumb b{font-size:11px}.topbar{padding:0 10px}.top-actions{gap:3px}.mobile-profile-shortcut{max-width:90px}.bottom-nav button{font-size:7px}.content{padding-left:11px;padding-right:11px}}
+
+/* FIX SCROLL HP: biarkan dokumen menjadi area scroll utama (Android/iOS) */
+@media(max-width:700px){
+ html, body {height:auto !important; min-height:100% !important; overflow-x:hidden !important; overflow-y:auto !important; position:static !important; touch-action:pan-y; -webkit-overflow-scrolling:touch;}
+ body {display:block !important; overscroll-behavior-y:auto !important;}
+ #app {display:block !important; height:auto !important; min-height:100dvh !important; overflow:visible !important;}
+ #app .main {display:block !important; height:auto !important; min-height:100dvh !important; overflow:visible !important;}
+ #app .content {display:block !important; height:auto !important; min-height:0 !important; flex:none !important; overflow:visible !important; padding-bottom:calc(112px + env(safe-area-inset-bottom)) !important;}
+ #app .page.active {display:block !important; height:auto !important; min-height:0 !important; overflow:visible !important;}
+ #loginScreen {min-height:100dvh !important; height:auto !important; overflow:visible !important;}
+ .bottom-nav {position:fixed !important;}
+}
 </style>
 </head>
 <body>
@@ -66,11 +78,11 @@
 <div id="modalRoot"></div><div id="toast" class="toast hidden"></div>
 <script>
 const API_URL='https://script.google.com/macros/s/AKfycbwnP9XnbT7LAE8kGKmKz5RwITBFm-owAcS-0PxGnYayPW2iciMRXYMbDEjmzAYb7mKo9A/exec';
-let session=null,profile=null,programs=[],members=[],reports={months:[],fields:[],works:[]},timelineStart=new Date();let frame=null,requestNo=0;
-function api(action,payload={}){return new Promise((resolve,reject)=>{const id='pj_'+Date.now()+'_'+(++requestNo);const form=document.createElement('form');form.method='POST';form.action=API_URL;form.target='pj_api_frame';form.style.display='none';[['action',action],['requestId',id],['payload',JSON.stringify(payload)]].forEach(([name,value])=>{const i=document.createElement('input');i.name=name;i.value=value;form.appendChild(i)});document.body.appendChild(form);const timer=setTimeout(()=>{cleanup();reject(new Error('Server tidak merespons. Periksa koneksi atau deployment Apps Script.'))},25000);function listener(e){const m=e.data;if(!m||m.type!=='PROGRAM_JIHAD_API'||!m.payload||m.payload.requestId!==id)return;cleanup();if(m.payload.success)resolve(m.payload.data);else reject(new Error(m.payload.error||'Terjadi kesalahan server.'))}function cleanup(){clearTimeout(timer);window.removeEventListener('message',listener);form.remove()}window.addEventListener('message',listener);form.submit()})}
-function initFrame(){if(!frame){frame=document.createElement('iframe');frame.name='pj_api_frame';frame.style.display='none';document.body.appendChild(frame)}}
+let session=null,profile=null,programs=[],members=[],reports={months:[],fields:[],works:[]},timelineStart=new Date();let requestNo=0;
+// JSONP: komunikasi lintas domain tanpa CORS dan tanpa hidden iframe.
+function api(action,payload={}){return new Promise((resolve,reject)=>{const id='pj_'+Date.now()+'_'+(++requestNo);const cb='__pj_cb_'+id.replace(/[^a-zA-Z0-9_$]/g,'_');const script=document.createElement('script');let timer;const cleanup=()=>{clearTimeout(timer);delete window[cb];script.remove()};window[cb]=(result)=>{cleanup();if(!result||result.requestId!==id){reject(new Error('Respons server tidak cocok.'));return}if(result.success)resolve(result.data);else reject(new Error(result.error||'Terjadi kesalahan server.'))};const params=new URLSearchParams({action,requestId:id,callback:cb,payload:JSON.stringify(payload)});script.src=API_URL+'?'+params.toString();script.onerror=()=>{cleanup();reject(new Error('Tidak dapat menghubungi Apps Script. Periksa URL deployment dan akses Web App.'))};timer=setTimeout(()=>{cleanup();reject(new Error('Apps Script tidak mengirim respons. Pastikan deployment memakai versi terbaru dan aksesnya diatur untuk siapa saja.'))},25000);document.head.appendChild(script)})}
 const $=id=>document.getElementById(id);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const norm=s=>String(s||'').toLowerCase().trim();const fmtDate=s=>{if(!s)return '-';let d=new Date(s);if(isNaN(d)){const p=String(s).split(/[\/\-]/);if(p.length===3)d=new Date(+p[2],+p[1]-1,+p[0])}return isNaN(d)?s:d.toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'})};const initials=s=>String(s||'PJ').split(' ').filter(Boolean).slice(0,2).map(x=>x[0]).join('').toUpperCase();const done=p=>norm(p.status)==='selesai';
-async function doLogin(){initFrame();const btn=$('loginBtn'),err=$('loginError');btn.disabled=true;btn.textContent='Memeriksa akun...';err.textContent='';try{const r=await api('login',{username:$('loginUsername').value.trim(),password:$('loginPassword').value});if(!r||!r.success)throw Error(r?.message||'Login gagal.');session=r;localStorage.setItem('pj_session',JSON.stringify(r));await enterApp()}catch(e){err.textContent=e.message;err.classList.remove('hidden')}finally{btn.disabled=false;btn.textContent='Masuk ke aplikasi →'}}
+async function doLogin(){const btn=$('loginBtn'),err=$('loginError');btn.disabled=true;btn.textContent='Memeriksa akun...';err.textContent='';try{const r=await api('login',{username:$('loginUsername').value.trim(),password:$('loginPassword').value});if(!r||!r.success)throw Error(r?.message||'Login gagal.');session=r;localStorage.setItem('pj_session',JSON.stringify(r));await enterApp()}catch(e){err.textContent=e.message;err.classList.remove('hidden')}finally{btn.disabled=false;btn.textContent='Masuk ke aplikasi →'}}
 async function enterApp(){ $('loginScreen').classList.add('hidden');$('app').classList.remove('hidden');$('topName').textContent=session.nama||session.username;$('topAvatar').textContent=initials(session.nama);$('todayLabel').textContent=new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long'});$('greeting').textContent=`Selamat berkhidmat, ${session.nama||session.username}.`;await refreshAll()}
 async function logout(){try{await api('logout',{sessionToken:session?.sessionToken})}catch(e){}localStorage.removeItem('pj_session');session=null;location.reload()}
 function showPage(name){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id==='page-'+name));document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===name));$('crumbTitle').textContent=({dashboard:'Ringkasan',program:'Program Kerja',timeline:'Timeline',report:'Laporan',anggota:'Data Anggota',profile:'Profil Saya'})[name]||name;if(name==='timeline')loadTimeline();if(name==='report')loadReports();if(name==='anggota')loadMembers();if(name==='profile')loadProfile()}
@@ -92,6 +104,6 @@ function openPasswordModal(){$('modalRoot').innerHTML=`<div class="overlay" oncl
 async function changePass(){try{await api('changePassword',{username:session.username,oldPassword:$('oldPass').value,newPassword:$('newPass').value,sessionToken:session.sessionToken});closeModal();toast('Password berhasil diubah.')}catch(e){toast(e.message)}}
 async function uploadProfilePhoto(e){const f=e.target.files?.[0];if(!f)return;try{const base64=await new Promise((res,rej)=>{const rd=new FileReader();rd.onload=()=>res(String(rd.result).split(',')[1]);rd.onerror=rej;rd.readAsDataURL(f)});await api('updatePhoto',{photo:{base64,mimeType:f.type,fileName:f.name},sessionToken:session.sessionToken});toast('Foto profil diperbarui.');loadProfile()}catch(err){toast(err.message)}}
 function toast(msg){$('toast').textContent=msg;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),3200)}
-(async()=>{initFrame();try{const saved=JSON.parse(localStorage.getItem('pj_session')||'null');if(saved?.sessionToken){session=saved;await api('profile',{sessionToken:session.sessionToken});await enterApp()}}catch(e){localStorage.removeItem('pj_session')}})();
+(async()=>{try{const saved=JSON.parse(localStorage.getItem('pj_session')||'null');if(saved?.sessionToken){session=saved;await api('profile',{sessionToken:session.sessionToken});await enterApp()}}catch(e){localStorage.removeItem('pj_session')}})();
 </script>
 </body></html>
