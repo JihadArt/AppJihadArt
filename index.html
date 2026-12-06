@@ -3720,6 +3720,119 @@ input,textarea,select{scroll-margin-bottom:120px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 
+
+<style id="jihadart-total-redesign-2026">
+:root{--green-dark:#063b2e;--green:#087653;--green-mid:#13966a;--green-light:#e9f7f0;--green-soft:#d4f0e2;--yellow:#f4c928;--background:#f4f7f5;--surface:#fff;--text:#172720;--muted:#718078;--border:#e3ebe6;--shadow-sm:0 5px 18px rgba(8,58,43,.055);--shadow:0 14px 38px rgba(8,58,43,.09);--shadow-lg:0 24px 70px rgba(8,58,43,.18)}
+/* Global scrolling: the document, not an inner fixed panel, owns vertical scrolling. */
+html{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-y:auto!important;scroll-behavior:smooth}
+body{height:auto!important;min-height:100vh!important;min-height:100dvh!important;overflow-x:hidden!important;overflow-y:auto!important;background:var(--background)!important;color:var(--text)}
+#appPage{min-height:100vh;min-height:100dvh;overflow:visible!important}
+.page{display:none;position:relative;min-height:1px;overflow:visible!important}
+.page.active{display:block}
+.container{width:min(100% - 36px,1240px);max-width:1240px;margin:0 auto;padding:28px 0 70px}
+/* Brand header */
+.header{position:relative!important;top:auto!important;z-index:20;background:linear-gradient(118deg,#042f25 0%,#07533d 58%,#0d7652 100%)!important;border:0!important;border-bottom:4px solid var(--yellow)!important;box-shadow:0 10px 32px rgba(3,48,35,.16)}
+.header-content{width:min(100% - 40px,1240px);max-width:1240px;min-height:104px;margin:auto;padding:18px 0!important;gap:20px}
+.header-logo{width:62px!important;height:62px!important;flex-basis:62px!important;object-fit:contain;border-radius:16px;filter:drop-shadow(0 5px 12px rgba(0,0,0,.15))}
+.brand-small{font-size:9px!important;letter-spacing:2.3px!important;color:#f8d84d!important}
+.brand-title{font-size:clamp(17px,2.1vw,24px)!important;line-height:1.18;letter-spacing:-.55px!important}
+.brand-subtitle{font-size:11px!important;color:rgba(255,255,255,.68)!important}
+.user-area{color:#fff}
+.user-info{font-size:12px;font-weight:800}
+.login-header-btn{border-radius:12px!important;padding:11px 15px!important;background:var(--yellow)!important;color:#143d2c!important;font-weight:900!important}
+.account-btn{border-radius:10px!important}
+/* Desktop navigation becomes a real navigation strip */
+#menuToggle{display:none!important}
+#sidebarOverlay{display:none!important}
+.page-nav{position:sticky!important;top:0!important;left:auto!important;bottom:auto!important;width:100%!important;height:auto!important;z-index:800!important;transform:none!important;display:flex!important;flex-direction:row!important;align-items:center!important;gap:7px!important;padding:10px max(20px,calc((100vw - 1240px)/2))!important;background:rgba(255,255,255,.96)!important;border-bottom:1px solid var(--border);box-shadow:0 5px 18px rgba(13,55,39,.055)!important;backdrop-filter:blur(14px)}
+.page-nav-btn{width:auto!important;white-space:nowrap;padding:11px 14px!important;border-radius:11px!important;color:#53645b!important;font-size:10px!important;letter-spacing:.35px!important}
+.page-nav-btn:hover,.page-nav-btn.active{background:#e8f5ed!important;color:#075c3f!important}
+.page-nav>div[style*="flex:1"]{flex:1!important}
+/* Main content surfaces */
+.filter,.progress-card,.summary-card,.program-card,.timeline-toolbar,.report-header,.report-chart-card,.profile-card,.anggota-card{border:1px solid var(--border)!important;box-shadow:var(--shadow-sm)!important}
+.filter{border-radius:20px!important;background:#fff!important;padding:20px!important}
+.section-label{letter-spacing:1.4px!important;color:#087653!important}
+.progress-card{border-radius:23px!important;background:linear-gradient(135deg,#063b2e,#087653)!important}
+.summary-card{border-radius:18px!important;background:#fff!important}
+.program-grid{gap:17px!important}
+.program-card{border-radius:19px!important;background:#fff!important;transition:transform .18s ease,box-shadow .18s ease!important}
+.program-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)!important}
+.timeline-toolbar,.report-header,.report-chart-card{border-radius:19px!important;background:#fff!important}
+.profile-card{border-radius:24px!important;padding:clamp(18px,3vw,30px)!important}
+.profile-title{font-size:24px!important;letter-spacing:-.5px}
+input,textarea,select{max-width:100%}
+button{touch-action:manipulation}
+/* Data Anggota: transform the existing Users-backed table rows into responsive cards. */
+.anggota-page{padding-top:30px!important}
+.anggota-toolbar{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:20px}
+.anggota-title{margin:0!important;font-size:clamp(21px,3vw,28px)!important;font-weight:900!important;letter-spacing:-.7px;color:#103d2e!important}
+.anggota-count{margin-top:6px;font-size:12px!important;color:var(--muted)!important;font-weight:700}
+.anggota-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.anggota-search{width:min(300px,70vw)!important;min-height:44px!important;border:1px solid var(--border)!important;border-radius:13px!important;background:#fff!important;padding:0 14px!important;outline:none;box-shadow:0 2px 8px rgba(0,0,0,.025)}
+.anggota-search:focus{border-color:#0b8b61!important;box-shadow:0 0 0 3px rgba(11,139,97,.1)}
+.anggota-add-btn,.anggota-refresh-btn{min-height:44px!important;border-radius:13px!important;padding:0 14px!important;font-size:10px!important;font-weight:900!important}
+.anggota-add-btn{background:#087653!important;color:#fff!important;border:0!important}
+.anggota-refresh-btn{background:#fff!important;color:#0b6246!important;border:1px solid var(--border)!important}
+.anggota-card{border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important}
+.anggota-loading,.anggota-empty,.anggota-error{padding:24px!important;border:1px dashed #cbd9d0!important;border-radius:18px!important;background:#fff!important;color:#607269!important;text-align:center;font-weight:700}
+.anggota-table-wrap{display:block!important;overflow:visible!important;border:0!important;background:transparent!important;box-shadow:none!important}
+.anggota-table{display:block!important;width:100%!important;min-width:0!important;border:0!important;border-collapse:separate!important;border-spacing:0!important}
+.anggota-table thead{display:none!important}
+.anggota-table tbody{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px!important;width:100%}
+.anggota-table tbody tr{display:grid!important;grid-template-columns:58px minmax(0,1fr);grid-template-rows:auto auto;align-items:center;column-gap:13px;row-gap:3px;min-width:0;padding:16px!important;border:1px solid #e5eee8!important;border-radius:19px!important;background:#fff!important;box-shadow:0 5px 18px rgba(8,58,43,.055)!important;transition:transform .18s ease,box-shadow .18s ease}
+.anggota-table tbody tr:hover{transform:translateY(-2px);box-shadow:var(--shadow)!important}
+.anggota-table tbody td{display:block!important;min-width:0!important;padding:0!important;border:0!important;background:transparent!important;text-align:left!important}
+.anggota-table tbody td:nth-child(1){display:none!important}
+.anggota-table tbody td:nth-child(2){grid-column:1;grid-row:1/3;display:flex!important;align-items:center;justify-content:center}
+.anggota-photo-thumb,.anggota-photo-empty{width:56px!important;height:56px!important;min-width:56px!important;border-radius:17px!important;object-fit:cover!important;background:#eaf4ee!important;border:1px solid #e0ebe4!important}
+.anggota-table tbody td:nth-child(3){grid-column:2;grid-row:1;align-self:end}
+.anggota-name-btn{display:block!important;width:100%;padding:0!important;border:0!important;background:transparent!important;color:#173d2e!important;text-align:left!important;font-size:14px!important;font-weight:900!important;line-height:1.35!important;white-space:normal!important}
+.anggota-table tbody td:nth-child(4){grid-column:2;grid-row:2;align-self:start;color:#74847b!important;font-size:11px!important;font-weight:800!important}
+.anggota-table tbody td:nth-child(4)::before{content:'NPA ';color:#a0aaa4;font-size:9px;letter-spacing:.5px}
+.anggota-detail-modal{border-radius:24px!important;box-shadow:0 25px 80px rgba(0,0,0,.25)!important}
+/* Fixed mobile navigation, while body remains naturally scrollable */
+.mobile-bottom-nav{display:none}
+@media(max-width:900px){.anggota-table tbody{grid-template-columns:repeat(2,minmax(0,1fr))}.page-nav{overflow-x:auto;justify-content:flex-start}.page-nav-btn{font-size:9px!important;padding:10px 11px!important}}
+@media(max-width:650px){
+ html,body{width:100%!important;max-width:100%!important;height:auto!important;min-height:100%!important;overflow-x:hidden!important;overflow-y:auto!important}
+ body{padding-bottom:calc(86px + env(safe-area-inset-bottom))!important}
+ #appPage{min-height:100dvh;overflow:visible!important}
+ .header{position:relative!important;top:auto!important}
+ .header-content{width:100%;min-height:82px;padding:12px 14px!important;gap:8px}
+ .brand-wrap{gap:10px!important;flex:1;min-width:0}
+ .header-logo{width:46px!important;height:46px!important;flex-basis:46px!important}
+ .brand-title{font-size:13px!important;white-space:normal!important;line-height:1.2}
+ .brand-small{font-size:7px!important;letter-spacing:1.6px!important}
+ .brand-subtitle{font-size:9px!important}
+ .user-area{max-width:112px!important;font-size:9px!important}
+ .page-nav{display:none!important}
+ .container{width:100%!important;max-width:100%!important;padding:17px 13px 38px!important}
+ .page{min-height:1px!important;overflow:visible!important}
+ .mobile-bottom-nav{position:fixed!important;left:0;right:0;bottom:0;z-index:1000;display:flex!important;align-items:center;justify-content:space-around;gap:3px;padding:7px 7px calc(7px + env(safe-area-inset-bottom))!important;background:rgba(255,255,255,.97)!important;border-top:1px solid #e4ece7!important;box-shadow:0 -8px 28px rgba(6,78,59,.09)!important;backdrop-filter:blur(16px)}
+ .mobile-bottom-nav button{flex:1;min-width:0;min-height:55px;border:0!important;border-radius:13px!important;background:transparent!important;color:#7a8981!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:9px!important;font-weight:800!important}
+ .mobile-bottom-nav button.active{background:#e8f5ed!important;color:#075c3f!important}
+ .mobile-bottom-nav button .nav-icon{font-size:20px!important;line-height:1.1}
+ .dashboard-top{gap:11px!important}
+ .filter{padding:15px!important;border-radius:17px!important}
+ .progress-card{border-radius:19px!important}
+ .summary-card{min-height:88px!important}
+ .program-card{min-height:0!important;padding:16px!important}
+ .anggota-page{padding-top:20px!important}
+ .anggota-toolbar{align-items:stretch;gap:13px;margin-bottom:15px}
+ .anggota-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .anggota-search{grid-column:1/-1;width:100%!important;min-height:46px!important}
+ .anggota-add-btn,.anggota-refresh-btn{width:100%;padding:0 8px!important;font-size:9px!important}
+ .anggota-table tbody{grid-template-columns:1fr!important;gap:10px!important}
+ .anggota-table tbody tr{padding:13px!important;border-radius:16px!important;grid-template-columns:54px minmax(0,1fr)}
+ .anggota-photo-thumb,.anggota-photo-empty{width:52px!important;height:52px!important;min-width:52px!important;border-radius:15px!important}
+ .anggota-name-btn{font-size:13px!important}
+ .profile-card{margin:10px auto!important;padding:18px!important;border-radius:19px!important}
+ .profile-title{font-size:21px!important}
+ .app-footer{padding-bottom:calc(100px + env(safe-area-inset-bottom))!important}
+}
+@media(prefers-reduced-motion:reduce){.page,.anggota-table tbody tr{animation:none!important;transition:none!important}}
+</style>
+
 </head>
 
 <body>
