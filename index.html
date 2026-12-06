@@ -4726,20 +4726,23 @@ input,textarea,select{scroll-margin-bottom:120px}
     }
     request(action,p,success,failure);
   }
+  let runProxy;
   const runner = {
     _success:null,_failure:null,
-    withSuccessHandler(fn){this._success=fn;return this;},
-    withFailureHandler(fn){this._failure=fn;return this;}
+    // GAS-style chaining must return the Proxy, not the raw runner object.
+    withSuccessHandler(fn){this._success=fn;return runProxy;},
+    withFailureHandler(fn){this._failure=fn;return runProxy;}
   };
   window.google = window.google || {};
   window.google.script = window.google.script || {};
-  window.google.script.run = new Proxy(runner,{
+  runProxy = new Proxy(runner,{
     get(target,prop){
       if(prop in target) return target[prop].bind(target);
       if(typeof prop==='symbol') return target[prop];
-      return function(){const args=Array.prototype.slice.call(arguments);const ok=target._success, bad=target._failure;target._success=null;target._failure=null;invoke(String(prop),args,ok,bad);return target;};
+      return function(){const args=Array.prototype.slice.call(arguments);const ok=target._success, bad=target._failure;target._success=null;target._failure=null;invoke(String(prop),args,ok,bad);return runProxy;};
     }
   });
+  window.google.script.run = runProxy;
   window.ProgramJihadAPI = {endpoint:API_URL};
 })();
 </script>
