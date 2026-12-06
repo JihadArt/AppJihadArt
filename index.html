@@ -76,12 +76,40 @@ body:not(.login-mode) #loginScreen{display:none!important}
  body.login-mode .bottom-nav{display:none!important}
 }
 
+
+/* MOBILE LOGIN REDESIGN — khusus ponsel, layout desktop tetap dipertahankan */
+@media(max-width:700px){
+ body.login-mode{background:#f3f6ef!important;overflow-y:auto!important}
+ body.login-mode #loginScreen{min-height:100svh!important;min-height:100dvh!important;height:auto!important;display:flex!important;flex-direction:column!important;justify-content:flex-start!important;background:linear-gradient(155deg,#0b382b 0%,#15533d 35%,#f3f6ef 35.2%,#f3f6ef 100%)!important;color:var(--ink)!important;padding:0 0 max(28px,env(safe-area-inset-bottom))!important;}
+ body.login-mode .login-art{display:none!important}
+ body.login-mode .login-box{width:100%!important;min-height:0!important;height:auto!important;display:block!important;background:transparent!important;padding:clamp(54px,9vh,86px) 22px 24px!important;}
+ body.login-mode .login-form{width:100%!important;max-width:440px!important;margin:0 auto!important;background:#fff!important;border:1px solid #e8eee7!important;border-radius:25px!important;padding:27px 22px 25px!important;box-shadow:0 18px 48px rgba(10,48,34,.13)!important;}
+ body.login-mode .login-mobile-brand{display:flex!important;align-items:center!important;gap:12px!important;margin:0 0 29px!important;padding-bottom:20px!important;border-bottom:1px solid #edf1eb!important;}
+ body.login-mode .login-mobile-brand img{width:52px!important;height:52px!important;object-fit:contain!important;border-radius:16px!important;background:#f1f6ed!important;padding:5px!important;}
+ body.login-mode .login-mobile-brand div{display:grid!important;gap:4px!important;}
+ body.login-mode .login-mobile-brand b{font:800 12px Manrope,sans-serif!important;letter-spacing:.09em!important;color:#124532!important;}
+ body.login-mode .login-mobile-brand small{font:700 9px Manrope,sans-serif!important;letter-spacing:.08em!important;color:#829087!important;}
+ body.login-mode .login-form .eyebrow{font-size:9px!important;letter-spacing:.18em!important;color:#26724e!important;margin-bottom:10px!important;}
+ body.login-mode .login-form h2{font:800 clamp(27px,7vw,34px) Manrope,sans-serif!important;line-height:1.08!important;letter-spacing:-.055em!important;margin:0 0 10px!important;color:#172a21!important;}
+ body.login-mode .login-form>p{font:400 13px/1.55 Manrope,sans-serif!important;color:#7c8980!important;margin:0 0 26px!important;}
+ body.login-mode .login-form .form-group{margin-bottom:17px!important;}
+ body.login-mode .login-form label{display:block!important;font-size:11px!important;font-weight:800!important;color:#34483c!important;margin:0 0 8px!important;}
+ body.login-mode .login-form .field{width:100%!important;min-height:56px!important;padding:15px 16px!important;border:1px solid #e3eae2!important;border-radius:15px!important;background:#f9fbf8!important;color:#1c3025!important;font:500 14px Manrope,sans-serif!important;box-shadow:none!important;}
+ body.login-mode .login-form .field:focus{outline:none!important;border-color:#4b8a68!important;box-shadow:0 0 0 3px rgba(51,125,82,.12)!important;background:#fff!important;}
+ body.login-mode .login-form .btn{width:100%!important;min-height:57px!important;margin-top:8px!important;border:0!important;border-radius:16px!important;background:linear-gradient(110deg,#0d3d2d,#176044)!important;color:#fff!important;font:800 13px Manrope,sans-serif!important;box-shadow:0 9px 18px rgba(14,67,46,.18)!important;}
+ body.login-mode .login-error{font-size:11px!important;line-height:1.5!important;}
+ body.login-mode .login-form:after{content:'SISTEM INFORMASI ORGANISASI  ·  CREATED BY JIHADART';display:block;text-align:center;color:#a1aaa2;font:700 8px Manrope,sans-serif;letter-spacing:.09em;margin-top:22px;}
+ body.login-mode .bottom-nav{display:none!important}
+}
+@media(max-width:380px){body.login-mode .login-box{padding-left:15px!important;padding-right:15px!important}body.login-mode .login-form{padding:23px 18px!important}}
+@media(min-width:701px){.login-mobile-brand{display:none!important}}
+
 </style>
 </head>
 <body class="login-mode">
 <div id="loginScreen" class="login-screen">
  <section class="login-art"><div><img src="https://drive.google.com/thumbnail?id=1oj9cwaxXwqSnugHVQ2mJU4271M7zg13R&sz=w300" alt="Logo organisasi"><p class="eyebrow" style="color:var(--lime);margin-top:26px">PEMUDA PERSIS · GG LAKSANA</p><h1>Bergerak bersama,<br><em>berdampak nyata.</em></h1></div><p>PROGRAM JIHAD · SISTEM MANAJEMEN ORGANISASI</p></section>
- <section class="login-box"><form class="login-form" onsubmit="event.preventDefault();doLogin()"><div class="eyebrow">SELAMAT DATANG</div><h2>Masuk ke ruang kerja.</h2><p>Gunakan akun anggota untuk melanjutkan ke aplikasi Program Jihad.</p><div class="form-group"><label>Username</label><input id="loginUsername" class="field" autocomplete="username" placeholder="Masukkan username" required></div><div class="form-group"><label>Password</label><input id="loginPassword" class="field" type="password" autocomplete="current-password" placeholder="Masukkan password" required></div><div id="loginError" class="login-error"></div><button id="loginBtn" class="btn" type="submit">Masuk ke aplikasi →</button></form></section>
+ <section class="login-box"><form class="login-form" onsubmit="event.preventDefault();doLogin()"><div class="login-mobile-brand"><img src="https://drive.google.com/thumbnail?id=1oj9cwaxXwqSnugHVQ2mJU4271M7zg13R&sz=w300" alt="Logo Pemuda Persis"><div><b>PROGRAM JIHAD</b><small>PEMUDA PERSIS · GG LAKSANA</small></div></div><div class="eyebrow">SELAMAT DATANG</div><h2>Masuk ke ruang kerja.</h2><p>Gunakan akun anggota untuk melanjutkan ke aplikasi Program Jihad.</p><div class="form-group"><label>Username</label><input id="loginUsername" class="field" autocomplete="username" placeholder="Masukkan username" required></div><div class="form-group"><label>Password</label><input id="loginPassword" class="field" type="password" autocomplete="current-password" placeholder="Masukkan password" required></div><div id="loginError" class="login-error"></div><button id="loginBtn" class="btn" type="submit">Masuk ke aplikasi →</button></form></section>
 </div>
 <div id="app" class="shell hidden">
 <aside class="sidebar"><div class="brand"><img src="https://drive.google.com/thumbnail?id=1oj9cwaxXwqSnugHVQ2mJU4271M7zg13R&sz=w300"><div><b>PROGRAM JIHAD</b><small>PEMUDA PERSIS GG LAKSANA</small></div></div><div class="nav-label">MENU UTAMA</div><nav class="nav"><button class="active" data-page="dashboard" onclick="showPage('dashboard')"><span>◫</span>Ringkasan</button><button data-page="program" onclick="showPage('program')"><span>▤</span>Program Kerja</button><button data-page="timeline" onclick="showPage('timeline')"><span>▦</span>Timeline</button><button data-page="report" onclick="showPage('report')"><span>▥</span>Laporan</button><button data-page="anggota" onclick="showPage('anggota')"><span>♧</span>Data Anggota</button><button data-page="profile" onclick="showPage('profile')"><span>◉</span>Profil Saya</button></nav><div class="side-foot">SISTEM INFORMASI ORGANISASI<br><b>Created by JihadArt</b></div></aside>
