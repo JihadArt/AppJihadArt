@@ -2428,7 +2428,7 @@ to {
   background: transparent !important;
 }
 #gbu-app #loginPage { display:none !important; }
-#gbu-app.gbu-readonly #page-donatur .toolbar .btn-primary, #gbu-app.gbu-readonly #page-donatur .form-card, #gbu-app.gbu-readonly #page-donasi .toolbar .btn-primary, #gbu-app.gbu-readonly #page-penyaluran .toolbar .btn-primary, #gbu-app.gbu-readonly #page-absen .toolbar .btn-primary, #gbu-app.gbu-readonly #page-pengeluaran .toolbar .btn-primary, #gbu-app.gbu-readonly #page-donasi .form-card, #gbu-app.gbu-readonly #page-penyaluran .form-card, #gbu-app.gbu-readonly #page-absen .form-card, #gbu-app.gbu-readonly #page-pengeluaran form, #gbu-app.gbu-readonly #addDonaturBar, #gbu-app.gbu-readonly #addDonaturForm, #gbu-app.gbu-readonly .btn-danger, #gbu-app.gbu-readonly #page-users .form-card, #gbu-app.gbu-readonly #page-users .btn-primary { display:none !important; }
+#gbu-app.gbu-readonly #gbu-page-donatur .toolbar .btn-primary, #gbu-app.gbu-readonly #gbu-page-donatur .form-card, #gbu-app.gbu-readonly #gbu-page-donasi .toolbar .btn-primary, #gbu-app.gbu-readonly #gbu-page-penyaluran .toolbar .btn-primary, #gbu-app.gbu-readonly #gbu-page-absen .toolbar .btn-primary, #gbu-app.gbu-readonly #gbu-page-pengeluaran .toolbar .btn-primary, #gbu-app.gbu-readonly #gbu-page-donasi .form-card, #gbu-app.gbu-readonly #gbu-page-penyaluran .form-card, #gbu-app.gbu-readonly #gbu-page-absen .form-card, #gbu-app.gbu-readonly #gbu-page-pengeluaran form, #gbu-app.gbu-readonly #addDonaturBar, #gbu-app.gbu-readonly #addDonaturForm, #gbu-app.gbu-readonly .btn-danger, #gbu-app.gbu-readonly #gbu-page-users .form-card, #gbu-app.gbu-readonly #gbu-page-users .btn-primary { display:none !important; }
 #gbu-app #gbuReturnBar {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:#034528;color:#fff;font-size:12px;font-weight:700;position:sticky;top:0;z-index:1000}
 #gbu-app #gbuReturnBar button {border:0;border-radius:9px;padding:8px 12px;background:#f6c900;color:#034528;font-weight:800}
 #gbu-app .donation-chart-card {
@@ -4429,6 +4429,7 @@ function fillDonorName() {
 
 
 function showAddDonaturInline() {
+  if (!canManageGbu()) { showToast('Akses hanya untuk Admin atau PIC Bidang Sosial.', 'error'); return; }
 
   const form =
     document.getElementById('addDonaturForm');
@@ -4456,6 +4457,7 @@ function hideAddDonaturInline() {
 
 
 function saveDonaturFromDonasi() {
+  if (!canManageGbu()) { showToast('Akses hanya untuk Admin atau PIC Bidang Sosial.', 'error'); return; }
 
   const nama =
     document.getElementById('newDonaturNama').value.trim();
@@ -4504,6 +4506,7 @@ function saveDonaturFromDonasi() {
 
 
 function showDonasiForm() {
+  if (!canManageGbu()) { showToast('Akses hanya untuk Admin atau PIC Bidang Sosial.', 'error'); return; }
 
   document.getElementById(
     'donasiFormCard'
@@ -4524,6 +4527,8 @@ function hideDonasiForm() {
 
 
 function submitDonasi(event) {
+  if (event) event.preventDefault();
+  if (!canManageGbu()) { showToast('Akses hanya untuk Admin atau PIC Bidang Sosial.', 'error'); return; }
 
   event.preventDefault();
 
@@ -4625,6 +4630,7 @@ function submitDonasi(event) {
 
 
 function hapusDonasiConfirm(id) {
+  if (!canManageGbu()) { showToast('Akses hanya untuk Admin atau PIC Bidang Sosial.', 'error'); return; }
 
   if (
     !confirm(
