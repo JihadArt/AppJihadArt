@@ -153,8 +153,10 @@ body:not(.login-mode) #loginScreen{display:none!important}
 @media(max-width:700px){.dev-recent{grid-template-columns:1fr auto;gap:5px}.dev-recent .dev-time{grid-column:1/-1;color:var(--muted)}}
 
 #page-gbu .page-head{margin-bottom:14px}
-#gbuFrame{border-radius:16px}
-@media(max-width:700px){#gbuFrame{height:calc(100vh - 190px);min-height:650px;border-radius:12px}}
+#page-gbu .gbu-host-head{margin-bottom:14px}
+#page-gbu #gbu-module-host{width:100%;min-width:0}
+#page-gbu #gbu-app{border-radius:18px;overflow:hidden}
+@media(max-width:700px){#page-gbu .gbu-host-head{align-items:flex-start}#page-gbu #gbu-app{border-radius:12px;min-height:calc(100dvh - 160px)}}
 </style>
 </head>
 <body class="login-mode">
@@ -201,9 +203,7011 @@ body:not(.login-mode) #loginScreen{display:none!important}
 <div class="panel"><div class="panel-head"><h3>Arsip surat keluar</h3><button id="addOutgoingBtn" class="btn hidden" onclick="openMailForm('keluar')">＋ Tambah surat</button></div><div id="outgoingList" class="activity"></div></div>
 </section>
 <section id="page-gbu" class="page">
-<div class="page-head"><div><div class="eyebrow">PROGRAM SOSIAL</div><h1>Gerakan Beras Umat.</h1><p>Pengelolaan donasi, penyaluran, absensi, dan keuangan.</p></div><button class="btn light" onclick="reloadGbuModule()">↻ Muat ulang</button></div>
-<div class="panel" style="padding:0;overflow:hidden"><iframe id="gbuFrame" title="Gerakan Beras Umat" loading="lazy" style="display:block;width:100%;height:calc(100vh - 190px);min-height:680px;border:0;background:#f4f7f5"></iframe></div>
+  <div class="page-head gbu-host-head"><div><div class="eyebrow">PROGRAM SOSIAL</div><h1>Gerakan Beras Umat.</h1><p>Pengelolaan donasi, penyaluran, absensi, dan keuangan.</p></div><button class="btn light" onclick="showPage('dashboard')">← Kembali</button></div>
+  <div id="gbu-module-host">
+<div id="gbu-app" class="gbu-module">
+
+
+
+
+ ====================================================
+     LOADING
+     ==================================================== 
+
+
+<div id="loading">
+<div class="loader-box">
+<div class="spinner"></div>
+<div id="loadingText">
+      Memproses...
+    </div>
+</div>
+</div>
+
+
+ ====================================================
+     LOGIN
+     ==================================================== 
+
+
+<div id="loginPage">
+<div class="login-card">
+<div class="login-logo">
+<img alt="Logo Gerakan Beras Umat" src="https://drive.google.com/thumbnail?id=1tk0VafdYmeabTjGYZNMu7OXgZxMeLybs&amp;sz=w1000"/>
+</div>
+<div class="login-title">
+      Gerakan Beras Umat
+    </div>
+<div class="login-subtitle">
+      Silakan login untuk melanjutkan
+    </div>
+<div class="login-error" id="gbu-loginError">
+</div>
+<form id="loginForm" onsubmit="gbuDoLogin(event)">
+<div class="form-group">
+<label>
+          Username
+        </label>
+<input autocomplete="username" class="input" id="gbu-loginUsername" placeholder="Masukkan username" required="" type="text"/>
+</div>
+<div class="form-group">
+<label>
+          Password
+        </label>
+<input autocomplete="current-password" class="input" id="gbu-loginPassword" placeholder="Masukkan password" required="" type="password"/>
+</div>
+<button class="login-button" id="loginButton" type="submit">
+        LOGIN
+      </button>
+</form>
+</div>
+</div>
+
+
+ ====================================================
+     APP
+     ==================================================== 
+
+
+<div id="appPage">
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()">
+</div>
+<div class="app-layout">
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+<div class="sidebar-header">
+<div class="brand">
+<div class="brand-icon">
+<img alt="Logo Gerakan Beras Umat" src="https://drive.google.com/thumbnail?id=1tk0VafdYmeabTjGYZNMu7OXgZxMeLybs&amp;sz=w1000"/>
+</div>
+<div class="brand-text">
+<strong>
+              Gerakan Beras Umat
+            </strong>
+<span>
+              Gerakan Beras Umat
+            </span>
+</div>
+</div>
+</div>
+<div class="menu">
+<div class="menu-title">
+          Menu Utama
+        </div>
+<button class="menu-item active" data-page="dashboard" onclick="gbuShowPage('dashboard', this)">
+<span class="menu-icon">📊</span>
+<span style="flex:1;">Dashboard</span>
+<span class="dashboard-menu-arrow">⌄</span>
+</button>
+<div class="dashboard-submenu" id="dashboardSubmenu">
+<button class="dashboard-submenu-item active" onclick="showDashboardSection('summary', this)" type="button">
+<span>•</span>
+            Ringkasan
+          </button>
+<button class="dashboard-submenu-item" onclick="showDashboardSection('rekapDonatur', this)" type="button">
+<span>•</span>
+            Rekap Donatur
+          </button>
+</div>
+<button class="menu-item" data-page="donasi" onclick="gbuShowPage('donasi', this)">
+<span class="menu-icon">💰</span>
+          Donasi
+        </button>
+<button class="menu-item" data-page="penyaluran" onclick="gbuShowPage('penyaluran', this)">
+<span class="menu-icon">📦</span>
+          Penyaluran
+        </button>
+<div class="menu-title">
+          Kehadiran
+        </div>
+<button class="menu-item" data-page="absen" onclick="gbuShowPage('absen', this)">
+<span class="menu-icon">📝</span>
+          Absen
+        </button>
+<button class="menu-item" data-page="monitoring" onclick="gbuShowPage('monitoring', this)">
+<span class="menu-icon">📈</span>
+          Monitoring Absen
+        </button>
+<div class="menu-title">
+          Keuangan
+        </div>
+<button class="menu-item" data-page="kalkulator" onclick="gbuShowPage('kalkulator', this)">
+<span class="menu-icon">🧮</span>
+          Kalkulator
+        </button>
+<button class="menu-item" data-page="pengeluaran" onclick="gbuShowPage('pengeluaran', this)">
+<span class="menu-icon">💸</span>
+          Pengeluaran
+        </button>
+<button class="menu-item" data-page="laporan" onclick="gbuShowPage('laporan', this)">
+<span class="menu-icon">📊</span>
+          Laporan
+        </button>
+<div class="menu-title">
+          Administrator
+        </div>
+<button class="menu-item" data-page="users" onclick="gbuShowPage('users', this)">
+<span class="menu-icon">👤</span>
+          Manajemen User
+        </button>
+</div>
+<div class="sidebar-user">
+<div class="user-box">
+<div class="user-avatar" id="sidebarAvatar">
+            U
+          </div>
+<div class="user-info">
+<strong id="sidebarName">
+              User
+            </strong>
+<span id="sidebarRole">
+              User
+            </span>
+</div>
+<button class="logout-btn" onclick="gbuLogout()" title="Logout">
+            ⎋
+          </button>
+</div>
+</div>
+</aside>
+<!-- MAIN -->
+<main class="main">
+<!-- TOPBAR -->
+<header class="topbar">
+<div style="display:flex;align-items:center;">
+<button class="mobile-menu" onclick="toggleSidebar()">
+            ☰
+          </button>
+<div class="page-title">
+<h1 id="pageTitle">
+              Dashboard
+            </h1>
+<p id="pageSubtitle">
+              Ringkasan sistem donasi
+            </p>
+</div>
+</div>
+<div id="topUserName" style="
+               font-size:12px;
+               color:#075c37;
+               font-weight:700;
+             ">
+</div>
+</header>
+<div class="content">
+<!-- =================================================
+             DASHBOARD
+             ================================================= -->
+<section class="page active" id="gbu-page-dashboard">
+<div id="dashboardSummarySection">\n\n          <div class="month-toolbar">
+<div>
+<h2 style="
+                color:#075c37;
+                font-size:18px;
+              ">
+                Dashboard
+              </h2>
+<p style="
+                color:#6b7280;
+                font-size:12px;
+                margin-top:4px;
+              ">
+                Pantau kondisi donasi bulan berjalan
+              </p>
+</div>
+<div class="month-box">
+<label>
+                Pilih Bulan
+              </label>
+<input id="dashboardMonth" onchange="loadDashboard()" type="month"/>
+</div>
+</div>
+<div class="cards">
+<div class="card stat-card">
+<div class="stat-icon">
+                💰
+              </div>
+<div class="stat-label">
+                Pemasukan
+              </div>
+<div class="stat-value" id="dashPemasukan">
+                Rp0
+              </div>
+</div>
+<div class="card stat-card">
+<div class="stat-icon">
+                🌾
+              </div>
+<div class="stat-label">
+                Beras Donasi
+              </div>
+<div class="stat-value" id="dashBerasDonasi">
+                0 Kg
+              </div>
+</div>
+<div class="card stat-card">
+<div class="stat-icon">
+                📦
+              </div>
+<div class="stat-label">
+                Beras Disalurkan
+              </div>
+<div class="stat-value" id="dashDisalurkan">
+                0 Kg
+              </div>
+</div>
+<div class="card stat-card">
+<div class="stat-icon">
+                💵
+              </div>
+<div class="stat-label">
+                Sisa Saldo
+              </div>
+<div class="stat-value" id="dashSaldo">
+                Rp0
+              </div>
+</div>
+</div>
+<div class="dashboard-grid">
+<div class="section-card">
+<div class="section-header">
+<h2>
+                  Ringkasan Bulan
+                </h2>
+<span class="badge badge-info" id="dashMonthLabel">
+                  -
+                </span>
+</div>
+<div class="section-body">
+<div class="summary-list">
+<div class="summary-item">
+<span>
+                      Jumlah Donasi
+                    </span>
+<strong id="dashJumlahDonasi">
+                      0
+                    </strong>
+</div>
+<div class="summary-item">
+<span>
+                      Beras Donasi
+                    </span>
+<strong id="dashSummaryBeras">
+                      0 Kg
+                    </strong>
+</div>
+<div class="summary-item">
+<span>
+                      Total Beras Disalurkan
+                    </span>
+<strong id="dashSummarySalur">
+                      0 Kg
+                    </strong>
+</div>
+<div class="summary-item">
+<span>
+                      Jumlah Bungkus Disalurkan
+                    </span>
+<strong id="dashBungkus">
+                      0
+                    </strong>
+</div>
+</div>
+</div>
+</div>
+<div class="section-card donation-chart-card">
+<div class="section-header">
+<div>
+<h2>
+                    Grafik Total Donatur per Bulan
+                  </h2>
+<small id="donationChartSubtitle" style="color:#6b7280;">
+                    Jumlah donatur setiap bulan
+                  </small>
+</div>
+<span class="badge badge-success" id="donationChartTotal">
+                  0 Donatur
+                </span>
+</div>
+<div class="section-body">
+<div class="donation-chart-box">
+<canvas id="grafikPenerimaanDonasi"></canvas>
+</div>
+</div>
+</div>
+</div>
+</div></section>
+</div>
+<!-- =================================================
+               REKAP DONATUR
+               ================================================= -->
+<div id="dashboardRekapDonaturSection" style="display:none;">
+<div class="rekap-donatur-toolbar">
+<div class="rekap-donatur-info">
+<h2>Rekap Donatur</h2>
+<p>Donatur diurutkan berdasarkan jumlah donasi terbanyak.</p>
+</div>
+<div class="month-box">
+<label>Pilih Bulan</label>
+<input id="rekapDonaturMonth" onchange="loadRekapDonatur()" type="month"/>
+</div>
+</div>
+<div class="section-card">
+<div class="section-header">
+<div>
+<h2>Rekap Donasi Per Donatur</h2>
+<small id="rekapDonaturLabel" style="color:#6b7280;">-</small>
+</div>
+<span class="badge badge-success" id="rekapDonaturTotal">0 Donatur</span>
+</div>
+<div class="table-wrap">
+<table class="rekap-donatur-table">
+<thead>
+<tr>
+<th>No</th>
+<th>Nama</th>
+<th>Jumlah Donasi</th>
+<th>Uang</th>
+<th>Beras</th>
+</tr>
+</thead>
+<tbody id="rekapDonaturTable">
+<tr>
+<td class="empty" colspan="5">Belum ada data donasi.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- =================================================
+             DONASI
+             ================================================= -->
+<section class="page" id="gbu-page-donasi">
+<div class="toolbar">
+<div>
+<h2 style="color:#075c37;font-size:18px;">
+                Data Donasi
+              </h2>
+<p style="color:#6b7280;font-size:12px;margin-top:4px;">
+                Catat dan kelola donasi
+              </p>
+</div>
+<button class="btn btn-primary" onclick="showDonasiForm()">
+              + Tambah Donasi
+            </button>
+</div>
+<div class="form-card" id="donasiFormCard" style="display:none;margin-bottom:18px;">
+<h3 style="
+              color:#075c37;
+              font-size:15px;
+              margin-bottom:17px;
+            ">
+              Tambah Donasi
+            </h3>
+<form onsubmit="submitDonasi(event)">
+<div class="form-grid">
+<div class="form-group">
+<label>Tanggal</label>
+<input class="input" id="donasiTanggal" required="" type="date"/>
+</div>
+<div class="form-group form-full">
+<label>Nama Donatur</label>
+<div class="donatur-autocomplete">
+<input autocomplete="off" class="input" id="donasiNama" onfocus="searchDonaturAutocomplete()" oninput="searchDonaturAutocomplete()" placeholder="Ketik nama donatur..." required=""/>
+<input id="donasiDonor" type="hidden"/>
+<div class="donatur-suggestions" id="donaturSuggestions"></div>
+<div class="add-donatur-bar" id="addDonaturBar" onclick="showAddDonaturInline()">
+                      + Nama belum ada? Tambah donatur baru
+                    </div>
+</div>
+<div class="add-donatur-form" id="addDonaturForm">
+<div class="form-group">
+<label>Nama Donatur</label>
+<input class="input" id="newDonaturNama" placeholder="Nama donatur"/>
+</div>
+<div class="form-group">
+<label>Alamat <span style="font-weight:400;color:#9ca3af;">(opsional)</span></label>
+<input class="input" id="newDonaturAlamat" placeholder="Alamat"/>
+</div>
+<div class="form-actions" style="margin-top:8px;">
+<button class="btn btn-primary" onclick="saveDonaturFromDonasi()" type="button">
+                        Simpan Donatur
+                      </button>
+<button class="btn btn-secondary" onclick="hideAddDonaturInline()" type="button">
+                        Batal
+                      </button>
+</div>
+</div>
+</div>
+<div class="form-group">
+<label>Donasi Uang</label>
+<input class="input" id="donasiUang" min="0" placeholder="Rp" type="number"/>
+</div>
+<div class="form-group">
+<label>Donasi Beras (Kg)</label>
+<input class="input" id="donasiBeras" min="0" placeholder="Kg" step="0.01" type="number"/>
+</div>
+</div>
+<div class="form-actions">
+<button class="btn btn-primary" type="submit">
+                  Simpan Donasi
+                </button>
+<button class="btn btn-secondary" onclick="hideDonasiForm()" type="button">
+                  Batal
+                </button>
+</div>
+</form>
+</div>
+<div class="section-card">
+<div class="section-header">
+<h2>
+                Riwayat Donasi
+              </h2>
+<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+<label style="font-size:11px;color:#6b7280;font-weight:700;">
+                  Filter Bulan
+                </label>
+<input class="input" id="donasiMonth" onchange="donasiCurrentPage = 1; renderDonasi()" style="width:170px;" type="month"/>
+</div>
+</div>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Tanggal</th>
+<th>Nama</th>
+<th>Uang</th>
+<th>Beras</th>
+<th>Aksi</th>
+</tr>
+</thead>
+<tbody id="donasiTable">
+</tbody>
+</table>
+</div>
+<div id="donasiPagination" style="display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:16px;"></div>
+</div>
 </section>
+<!-- =================================================
+             PENYALURAN
+             ================================================= -->
+<section class="page" id="gbu-page-penyaluran">
+<div class="toolbar">
+<div>
+<h2 style="color:#075c37;font-size:18px;">
+                Penyaluran
+              </h2>
+<p style="color:#6b7280;font-size:12px;margin-top:4px;">
+                Catat beras yang disalurkan
+              </p>
+</div>
+<button class="btn btn-primary" onclick="showPenyaluranForm()">
+              + Tambah Penyaluran
+            </button>
+</div>
+<div class="form-card" id="penyaluranFormCard" style="display:none;margin-bottom:18px;">
+<h3 style="
+              color:#075c37;
+              font-size:15px;
+              margin-bottom:17px;
+            ">
+              Tambah Penyaluran
+            </h3>
+<form onsubmit="submitPenyaluran(event)">
+<div class="form-grid">
+<div class="form-group">
+<label>Tanggal</label>
+<input class="input" id="salurTanggal" required="" type="date"/>
+</div>
+<div class="form-group">
+<label>Nama Penerima</label>
+<input class="input" id="salurNama" placeholder="Nama penerima" required=""/>
+</div>
+<div class="form-group">
+<label>Alamat</label>
+<input class="input" id="salurAlamat" placeholder="Alamat penerima" required=""/>
+</div>
+<div class="form-group">
+<label>Jumlah Beras (Kg)</label>
+<input class="input" id="salurKg" min="0" placeholder="Contoh: 10" required="" step="0.01" type="number"/>
+</div>
+</div>
+<div class="form-actions">
+<button class="btn btn-primary" type="submit">
+                  Simpan Penyaluran
+                </button>
+<button class="btn btn-secondary" onclick="hidePenyaluranForm()" type="button">
+                  Batal
+                </button>
+</div>
+</form>
+</div>
+<div class="section-card">
+<div class="section-header">
+<h2>
+                Riwayat Penyaluran
+              </h2>
+<div style="display:flex;gap:8px;flex-wrap:wrap;">
+<input class="input" id="salurMonth" onchange="loadPenyaluran()" type="month"/>
+<button class="btn btn-secondary" onclick="clearSalurMonth()">
+                  Semua
+                </button>
+</div>
+</div>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Tanggal</th>
+<th>Penerima</th>
+<th>Kg</th>
+<th>Bungkus</th>
+<th>Aksi</th>
+</tr>
+</thead>
+<tbody id="penyaluranTable">
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<!-- =================================================
+             ABSEN
+             ================================================= -->
+<section class="page" id="gbu-page-absen">
+<div class="toolbar">
+<div>
+<h2 style="color:#075c37;font-size:18px;">
+                Absen
+              </h2>
+<p style="color:#6b7280;font-size:12px;margin-top:4px;">
+                Catat kehadiran anggota
+              </p>
+</div>
+<button class="btn btn-primary" onclick="showAbsenForm()">
+              + Tambah Absen
+            </button>
+</div>
+<div class="form-card" id="absenFormCard" style="display:none;margin-bottom:18px;">
+<form onsubmit="submitAbsen(event)">
+<div class="form-grid">
+<div class="form-group">
+<label>Tanggal</label>
+<input class="input" id="absenTanggal" required="" type="date"/>
+</div>
+<div class="form-group">
+<label>Nama</label>
+<input class="input" id="absenNama" placeholder="Nama anggota" required=""/>
+</div>
+</div>
+<div class="form-actions">
+<button class="btn btn-primary" type="submit">
+                  Simpan Absen
+                </button>
+<button class="btn btn-secondary" onclick="hideAbsenForm()" type="button">
+                  Batal
+                </button>
+</div>
+</form>
+</div>
+<div class="section-card">
+<div class="section-header">
+<h2>
+                Riwayat Absen
+              </h2>
+<input class="input" id="absenMonth" onchange="loadAbsen()" type="month"/>
+</div>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Tanggal</th>
+<th>Nama</th>
+<th>Aksi</th>
+</tr>
+</thead>
+<tbody id="absenTable">
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<!-- =================================================
+             MONITORING ABSEN
+             ================================================= -->
+<section class="page" id="gbu-page-monitoring">
+<div class="toolbar">
+<div>
+<h2 style="color:#075c37;font-size:18px;">
+                Monitoring Absen
+              </h2>
+<p style="color:#6b7280;font-size:12px;margin-top:4px;">
+                Rekap kehadiran per bulan
+              </p>
+</div>
+<input class="input" id="monitorMonth" onchange="loadMonitoring()" type="month"/>
+</div>
+<div class="section-card">
+<div class="section-header">
+<h2>
+                Rekap Kehadiran
+              </h2>
+</div>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Nama</th>
+<th>Jumlah Hari</th>
+<th>Total Hari</th>
+<th>Persentase</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody id="monitorTable">
+</tbody>
+</table>
+</div>
+</div>
+<div class="section-card" style="margin-top:18px;">
+<div class="section-header">
+<h2>
+                Pembagian Amil
+              </h2>
+</div>
+<div class="section-body">
+<div class="form-grid">
+<div class="form-group">
+<label>
+                    Dana Amil
+                  </label>
+<input class="input" id="amilDana" min="0" placeholder="Rp" type="number"/>
+</div>
+<div class="form-group" style="display:flex;align-items:end;">
+<button class="btn btn-primary" onclick="loadPembagianAmil()">
+                    Hitung Pembagian
+                  </button>
+</div>
+</div>
+<div id="amilSummary" style="margin-top:15px;">
+</div>
+<div class="table-wrap" style="margin-top:15px;">
+<table>
+<thead>
+<tr>
+<th>Nama</th>
+<th>Jumlah Absen</th>
+<th>Persentase</th>
+<th>Dana</th>
+</tr>
+</thead>
+<tbody id="amilTable">
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+<!-- =================================================
+             PENGELUARAN
+             ================================================= -->
+<section class="page" id="gbu-page-pengeluaran">
+<div class="toolbar">
+<div>
+<h2 style="color:#075c37;font-size:18px;">
+                Pengeluaran
+              </h2>
+<p style="color:#6b7280;font-size:12px;margin-top:4px;">
+                Catat pengeluaran dan otomatis teruskan sisa dana ke bulan berikutnya.
+              </p>
+</div>
+<button class="btn btn-primary" onclick="document.getElementById('pengeluaranTanggal').focus()">
+              + Catat Pengeluaran
+            </button>
+</div>
+<div class="expense-note">
+<strong>💡 Sistem saldo otomatis</strong><br/>
+            Kamu bisa mencatat banyak transaksi pengeluaran dalam satu bulan.
+            Saldo akhir bulan dihitung dari saldo awal + pemasukan bulan tersebut -
+            seluruh pengeluaran bulan tersebut. Jika tidak ada pengeluaran,
+            seluruh saldo tetap terbawa ke bulan berikutnya.
+          </div>
+<div class="expense-balance-card">
+<div class="expense-balance-item">
+<span>Saldo Awal</span>
+<strong id="expenseSaldoAwal">Rp0</strong>
+</div>
+<div class="expense-balance-item">
+<span>Pemasukan Bulan</span>
+<strong id="expensePemasukan">Rp0</strong>
+</div>
+<div class="expense-balance-item">
+<span>Total Pengeluaran</span>
+<strong id="expenseTotal">Rp0</strong>
+</div>
+<div class="expense-balance-item">
+<span>Sisa Saldo</span>
+<strong id="expenseSisaSaldo">Rp0</strong>
+</div>
+</div>
+<div class="form-card" style="margin-bottom:18px;">
+<h3 style="color:#075c37;font-size:15px;margin-bottom:17px;">
+              Input Pengeluaran
+            </h3>
+<form onsubmit="submitPengeluaran(event)">
+<div class="form-grid">
+<div class="form-group">
+<label>Tanggal</label>
+<input class="input" id="pengeluaranTanggal" required="" type="date"/>
+</div>
+<div class="form-group">
+<label>Nominal</label>
+<input class="input" id="pengeluaranNominal" min="1" placeholder="Contoh: 50000" required="" type="number"/>
+</div>
+<div class="form-group form-full">
+<label>Keterangan</label>
+<textarea class="input" id="pengeluaranKeterangan" placeholder="Contoh: Transportasi, konsumsi, listrik, dll." required=""></textarea>
+</div>
+</div>
+<div class="form-actions">
+<button class="btn btn-primary" type="submit">
+                  💾 Submit Pengeluaran
+                </button>
+</div>
+</form>
+</div>
+<div class="section-card">
+<div class="section-header">
+<h2>Riwayat Pengeluaran</h2>
+<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+<input class="input" id="pengeluaranMonth" onchange="renderPengeluaran()" style="width:auto;min-width:155px;" type="month"/>
+<button class="btn btn-secondary" onclick="loadPengeluaran()">
+                  🔄 Refresh
+                </button>
+</div>
+</div>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th style="width:55px;">No</th>
+<th>Tanggal</th>
+<th>Keterangan</th>
+<th>Nominal</th>
+<th>Aksi</th>
+</tr>
+</thead>
+<tbody id="pengeluaranTable">
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<!-- =================================================
+             LAPORAN
+             ================================================= -->
+<section class="page" id="gbu-page-laporan">
+<div class="laporan-page">
+<div class="laporan-toolbar">
+<div class="laporan-heading">
+<div class="laporan-heading-icon">📊</div>
+<div>
+<h2>Laporan Keuangan</h2>
+<p>Ringkasan pemasukan, penyaluran, dan pengeluaran bulanan</p>
+</div>
+</div>
+<div class="laporan-actions">
+<button class="btn laporan-download" id="laporanDownloadBtn" onclick="downloadLaporanPDF()">
+                  📄 Download PDF
+                </button>
+<button class="btn laporan-refresh" onclick="loadLaporan()">
+                  🔄 Refresh
+                </button>
+</div>
+</div>
+<div class="laporan-filter">
+<div class="laporan-filter-row">
+<div class="laporan-filter-group">
+<label class="laporan-filter-label">Bulan Laporan</label>
+<select class="input laporan-select" id="laporanBulan" onchange="renderLaporanTerpilih()">
+<option value="">Pilih bulan</option>
+</select>
+</div>
+</div>
+</div>
+<div id="laporanContent">
+<div class="laporan-empty">
+<div class="laporan-empty-icon">📋</div>
+<strong>Pilih bulan laporan</strong>
+                Pilih periode untuk melihat ringkasan laporan.
+              </div>
+</div>
+</div>
+</section>
+<!-- =================================================
+             KALKULATOR
+             ================================================= -->
+<section class="page" id="gbu-page-kalkulator">
+<div class="toolbar">
+<div>
+<h2 style="color:#075c37;font-size:18px;">
+                Kalkulator Donasi
+              </h2>
+<p style="color:#6b7280;font-size:12px;margin-top:4px;">
+                Hitung kebutuhan beras dan saldo bulanan
+              </p>
+</div>
+</div>
+<div class="calculator-grid">
+<!-- INPUT -->
+<div class="form-card">
+<h3 style="
+                color:#075c37;
+                font-size:15px;
+                margin-bottom:17px;
+              ">
+                Input Kalkulator
+              </h3>
+<div class="calculator-note">
+<strong>📌 Ketentuan</strong>
+<br/><br/>
+
+                1 bungkus =
+                <strong>5 Kg</strong>.
+
+                <br/>
+
+                Saldo sebelumnya otomatis
+                menjadi saldo awal bulan yang
+                dipilih. Pengeluaran nyata
+                dicatat melalui menu Pengeluaran.
+
+              </div>
+<div class="form-group">
+<label>
+                  Bulan
+                </label>
+<input class="input" id="calcBulan" required="" type="month"/>
+</div>
+<div class="form-group">
+<label>
+                  Operasional
+                </label>
+<input class="input" id="calcOperasional" min="0" type="number" value="0"/>
+</div>
+<div class="form-group">
+<label>
+                  Keterangan Operasional
+                </label>
+<textarea class="input" id="calcKeterangan" placeholder="Contoh: Transportasi, listrik, konsumsi, dll."></textarea>
+</div>
+<div class="form-group">
+<label>
+                  Amil
+                </label>
+<input class="input" id="calcAmil" min="0" type="number" value="0"/>
+</div>
+<div class="form-group">
+<label>
+                  Harga Beras / Karung
+                </label>
+<input class="input" id="calcHarga" min="1" placeholder="Contoh: 150000" required="" type="number"/>
+</div>
+<div class="form-group">
+<label>
+                  Berat Karung (Kg)
+                </label>
+<input class="input" id="calcBerat" min="1" placeholder="Contoh: 25" required="" type="number"/>
+</div>
+<div class="form-actions">
+<button class="btn btn-primary" onclick="hitungKalkulator()">
+                  🧮 Hitung
+                </button>
+</div>
+</div>
+<!-- HASIL -->
+<div class="section-card">
+<div class="section-header">
+<h2>
+                  Hasil Perhitungan
+                </h2>
+<span class="badge badge-info" id="calcStatus">
+                  Belum dihitung
+                </span>
+</div>
+<div class="section-body">
+<div class="result-grid">
+<div class="result-box">
+<span>
+                      Pemasukan
+                    </span>
+<strong id="resPemasukan">
+                      Rp0
+                    </strong>
+</div>
+<div class="result-box">
+<span>
+                      Saldo Awal
+                    </span>
+<strong id="resSaldoAwal">
+                      Rp0
+                    </strong>
+</div>
+<div class="result-box highlight">
+<span>
+                      Dana Tersedia
+                    </span>
+<strong id="resDana">
+                      Rp0
+                    </strong>
+</div>
+<div class="result-box">
+<span>
+                      Dana Beras
+                    </span>
+<strong id="resDanaBeras">
+                      Rp0
+                    </strong>
+</div>
+<div class="result-box">
+<span>
+                      Jumlah Karung
+                    </span>
+<strong id="resKarung">
+                      0
+                    </strong>
+</div>
+<div class="result-box">
+<span>
+                      Kg Pembelian
+                    </span>
+<strong id="resKgPembelian">
+                      0 Kg
+                    </strong>
+</div>
+<div class="result-box">
+<span>
+                      Kg Donasi
+                    </span>
+<strong id="resKgDonasi">
+                      0 Kg
+                    </strong>
+</div>
+<div class="result-box">
+<span>
+                      Total Kg
+                    </span>
+<strong id="resTotalKg">
+                      0 Kg
+                    </strong>
+</div>
+<div class="result-box highlight">
+<span>
+                      Total Bungkus
+                    </span>
+<strong id="resBungkus">
+                      0
+                    </strong>
+</div>
+<div class="result-box">
+<span>
+                      Sisa Saldo
+                    </span>
+<strong id="resSisaSaldo">
+                      Rp0
+                    </strong>
+</div>
+</div>
+<div style="
+                    margin-top:20px;
+                    padding-top:18px;
+                    border-top:1px solid #e5e7eb;
+                  ">
+<h3 style="
+                    color:#075c37;
+                    font-size:14px;
+                    margin-bottom:12px;
+                  ">
+                    Pembagian Amil
+                  </h3>
+<div id="calcAmilInfo" style="
+                      font-size:12px;
+                      color:#6b7280;
+                    ">
+                    Belum ada perhitungan.
+                  </div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- =================================================
+             USERS
+             ================================================= -->
+<section class="page" id="gbu-page-users">
+<div class="toolbar">
+<div>
+<h2 style="color:#075c37;font-size:18px;">
+                Manajemen User
+              </h2>
+<p style="color:#6b7280;font-size:12px;margin-top:4px;">
+                Kelola akun pengguna sistem
+              </p>
+</div>
+<button class="btn btn-primary" onclick="showUserForm()">
+              + Tambah User
+            </button>
+</div>
+<div class="form-card" id="userFormCard" style="display:none;margin-bottom:18px;">
+<h3 style="
+              color:#075c37;
+              font-size:15px;
+              margin-bottom:17px;
+            ">
+              Tambah User
+            </h3>
+<form onsubmit="submitUser(event)">
+<div class="form-grid">
+<div class="form-group">
+<label>
+                    Username
+                  </label>
+<input class="input" id="userUsername" required=""/>
+</div>
+<div class="form-group">
+<label>
+                    Password
+                  </label>
+<input class="input" id="userPassword" required="" type="password"/>
+</div>
+<div class="form-group">
+<label>
+                    Nama
+                  </label>
+<input class="input" id="userNama" required=""/>
+</div>
+<div class="form-group">
+<label>
+                    Role
+                  </label>
+<select class="input" id="userRole">
+<option value="User">
+                      User
+                    </option>
+<option value="Admin">
+                      Admin
+                    </option>
+</select>
+</div>
+<div class="form-group">
+<label>
+                    Status
+                  </label>
+<select class="input" id="userStatus">
+<option value="Aktif">
+                      Aktif
+                    </option>
+<option value="Tidak Aktif">
+                      Tidak Aktif
+                    </option>
+</select>
+</div>
+</div>
+<div class="form-actions">
+<button class="btn btn-primary" type="submit">
+                  Simpan User
+                </button>
+<button class="btn btn-secondary" onclick="hideUserForm()" type="button">
+                  Batal
+                </button>
+</div>
+</form>
+</div>
+<div class="section-card">
+<div class="section-header">
+<h2>
+                Daftar User
+              </h2>
+</div>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Username</th>
+<th>Nama</th>
+<th>Role</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody id="usersTable">
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</main></div>
+
+</div>
+
+
+
+
+<nav aria-label="Navigasi utama GBU" class="gbu-mobile-nav">
+<button class="gbu-nav-item active" data-gbu-nav="dashboard" onclick="gbuMobileNavigate('dashboard', this)" type="button"><span>📊</span><small>Beranda</small></button>
+<button class="gbu-nav-item" data-gbu-nav="donatur" onclick="gbuMobileNavigate('donatur', this)" type="button"><span>👥</span><small>Donatur</small></button>
+<button class="gbu-nav-item" data-gbu-nav="donasi" onclick="gbuMobileNavigate('donasi', this)" type="button"><span>💰</span><small>Donasi</small></button>
+<button class="gbu-nav-item" data-gbu-nav="penyaluran" onclick="gbuMobileNavigate('penyaluran', this)" type="button"><span>📦</span><small>Salurkan</small></button>
+<button class="gbu-nav-item" id="gbuMoreButton" onclick="toggleGbuMore(this)" type="button"><span>☰</span><small>Lainnya</small></button>
+</nav>
+
+
+<div class="gbu-more-panel" id="gbuMorePanel">
+<button onclick="gbuMobileNavigate('absen')" type="button">📝 <span>Absen</span></button>
+<button onclick="gbuMobileNavigate('monitoring')" type="button">📈 <span>Monitoring Absen</span></button>
+<button onclick="gbuMobileNavigate('kalkulator')" type="button">🧮 <span>Kalkulator</span></button>
+<button onclick="gbuMobileNavigate('pengeluaran')" type="button">💸 <span>Pengeluaran</span></button>
+<button onclick="gbuMobileNavigate('laporan')" type="button">📑 <span>Laporan</span></button>
+<button id="gbuMoreUsers" onclick="gbuMobileNavigate('users')" type="button">👤 <span>Manajemen User</span></button>
+</div>
+
+
+
+
+
+
+ ====================================================
+     TOAST
+     ==================================================== 
+
+
+<div id="gbu-toast"></div>
+
+
+
+
+
+
+
+
+<footer class="app-footer">
+  Created by <strong>JihadArt</strong>
+</footer>
+
+
+</div>
+  </div>
+</section>
+<style id="gbu-scoped-styles">
+
+#gbu-app{position:relative;width:100%;min-height:680px;box-sizing:border-box;background:#f4f7f5;color:#1f2937;isolation:isolate}
+#gbu-app *,#gbu-app *::before,#gbu-app *::after{box-sizing:border-box}
+#gbu-app .app-footer{position:relative}
+#gbu-app * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+#gbu-app {
+      --green: #075c37;
+      --green-dark: #034528;
+      --green-light: #0b7548;
+      --yellow: #f6c900;
+      --yellow-dark: #d9b000;
+      --white: #ffffff;
+      --bg: #f4f7f5;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --danger: #dc2626;
+      --success: #15803d;
+      --border: #e5e7eb;
+      --shadow: 0 8px 25px rgba(0,0,0,.08);
+    }
+#gbu-app {
+      font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+#gbu-app button, #gbu-app input, #gbu-app select, #gbu-app textarea {
+      font-family: inherit;
+    }
+#gbu-app button {
+      cursor: pointer;
+    }
+#gbu-app #loginPage {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+
+      background: #e5e7eb;
+    }
+#gbu-app .login-card {
+      width: 100%;
+      max-width: 420px;
+      background: #f3f4f6;
+      border-radius: 24px;
+      padding: 35px 30px;
+      box-shadow:
+        0 25px 60px rgba(0,0,0,.25);
+    }
+#gbu-app .login-logo {
+      width: 110px;
+      height: 110px;
+      border-radius: 22px;
+      margin: 0 auto 20px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      background: var(--yellow);
+      overflow: hidden;
+    }
+#gbu-app .login-logo img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+      object-position: center;
+    }
+#gbu-app .login-title {
+      text-align: center;
+      color: var(--green);
+      font-size: 27px;
+      font-weight: 800;
+    }
+#gbu-app .login-subtitle {
+      text-align: center;
+      color: var(--muted);
+      margin-top: 7px;
+      margin-bottom: 28px;
+      font-size: 14px;
+    }
+#gbu-app .form-group {
+      margin-bottom: 17px;
+    }
+#gbu-app .form-group label {
+      display: block;
+      margin-bottom: 7px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #374151;
+    }
+#gbu-app .input {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      outline: none;
+      background: #fff;
+      transition: .2s;
+    }
+#gbu-app .input:focus {
+      border-color: var(--green);
+      box-shadow:
+        0 0 0 3px rgba(7,92,55,.10);
+    }
+#gbu-app .login-button {
+      width: 100%;
+      border: none;
+      padding: 14px;
+      border-radius: 12px;
+
+      background: var(--green);
+      color: white;
+
+      font-size: 15px;
+      font-weight: 700;
+
+      margin-top: 7px;
+    }
+#gbu-app .login-button:hover {
+      background: var(--green-dark);
+    }
+#gbu-app .login-error {
+      display: none;
+      margin-bottom: 15px;
+      padding: 12px;
+      border-radius: 10px;
+      background: #fee2e2;
+      color: #991b1b;
+      font-size: 13px;
+      text-align: center;
+    }
+#gbu-app #appPage {
+      display: none;
+      min-height: 100vh;
+    }
+#gbu-app .app-layout {
+      display: flex;
+      min-height: 100vh;
+    }
+#gbu-app .sidebar {
+      width: 250px;
+      background: var(--green);
+      color: white;
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      z-index: 1000;
+
+      display: flex;
+      flex-direction: column;
+
+      transition: .25s;
+    }
+#gbu-app .sidebar-header {
+      padding: 23px 20px;
+      border-bottom: 1px solid rgba(255,255,255,.12);
+    }
+#gbu-app .brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      text-align: center;
+    }
+#gbu-app .brand-icon {
+      width: 55px;
+      height: 55px;
+      min-width: 55px;
+      border-radius: 13px;
+
+      background: var(--yellow);
+      overflow: hidden;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+#gbu-app .brand-icon img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+      object-position: center;
+    }
+#gbu-app .brand-text strong {
+      display: block;
+      font-size: 17px;
+    }
+#gbu-app .brand-text span {
+      display: none;
+    }
+#gbu-app .menu {
+      flex: 1;
+      padding: 15px 10px;
+      overflow-y: auto;
+    }
+#gbu-app .menu-title {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      opacity: .55;
+      padding: 12px 12px 7px;
+    }
+#gbu-app .menu-item {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: rgba(255,255,255,.8);
+
+      display: flex;
+      align-items: center;
+      gap: 12px;
+
+      padding: 12px 13px;
+      border-radius: 10px;
+      margin-bottom: 4px;
+
+      text-align: left;
+      font-size: 13px;
+      font-weight: 600;
+    }
+#gbu-app .menu-item:hover, #gbu-app .menu-item.active {
+      background: rgba(255,255,255,.13);
+      color: white;
+    }
+#gbu-app .menu-icon {
+      width: 22px;
+      text-align: center;
+      font-size: 17px;
+    }
+#gbu-app .sidebar-user {
+      padding: 15px;
+      border-top: 1px solid rgba(255,255,255,.12);
+    }
+#gbu-app .user-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+#gbu-app .user-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+
+      background: var(--yellow);
+      color: var(--green-dark);
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      font-weight: 800;
+    }
+#gbu-app .user-info {
+      min-width: 0;
+      flex: 1;
+    }
+#gbu-app .user-info strong {
+      display: block;
+      font-size: 13px;
+
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+#gbu-app .user-info span {
+      display: block;
+      font-size: 10px;
+      opacity: .7;
+      margin-top: 2px;
+    }
+#gbu-app .logout-btn {
+      border: none;
+      background: transparent;
+      color: white;
+      opacity: .75;
+      font-size: 18px;
+    }
+#gbu-app .main {
+      margin-left: 250px;
+      width: calc(100% - 250px);
+      min-height: 100vh;
+    }
+#gbu-app .topbar {
+      height: 70px;
+      background: white;
+      border-bottom: 1px solid var(--border);
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      padding: 0 28px;
+
+      position: sticky;
+      top: 0;
+      z-index: 500;
+    }
+#gbu-app .mobile-menu {
+      display: none;
+      border: none;
+      background: transparent;
+      font-size: 23px;
+    }
+#gbu-app .page-title h1 {
+      color: var(--green);
+      font-size: 21px;
+    }
+#gbu-app .page-title p {
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 3px;
+    }
+#gbu-app .content {
+      padding: 25px;
+      max-width: 1500px;
+      margin: auto;
+    }
+#gbu-app .page {
+      display: none;
+    }
+#gbu-app .page.active {
+      display: block;
+    }
+#gbu-app .dashboard-submenu {
+      margin: -1px 0 8px 35px;
+      padding-left: 10px;
+      border-left: 1px solid rgba(255,255,255,.18);
+    }
+#gbu-app .dashboard-submenu-item {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: rgba(255,255,255,.62);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      margin-bottom: 2px;
+      text-align: left;
+      font-size: 11px;
+      font-weight: 600;
+    }
+#gbu-app .dashboard-submenu-item:hover, #gbu-app .dashboard-submenu-item.active {
+      background: rgba(255,255,255,.10);
+      color: white;
+    }
+#gbu-app .dashboard-menu-arrow {
+      font-size: 15px;
+      opacity: .7;
+      line-height: 1;
+    }
+#gbu-app .rekap-donatur-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+#gbu-app .rekap-donatur-info h2 {
+      color: var(--green);
+      font-size: 18px;
+    }
+#gbu-app .rekap-donatur-info p {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 4px;
+    }
+#gbu-app .rekap-donatur-table {
+      width: 100%;
+      min-width: 0 !important;
+      table-layout: fixed;
+    }
+#gbu-app .rekap-donatur-table th, #gbu-app .rekap-donatur-table td {
+      white-space: normal;
+    }
+#gbu-app .rekap-donatur-table th:nth-child(1), #gbu-app .rekap-donatur-table td:nth-child(1) {
+      width: 42px;
+      text-align: center;
+    }
+#gbu-app .rekap-donatur-table th:nth-child(2) {
+      width: 35%;
+    }
+#gbu-app .rekap-donatur-table th:nth-child(3) {
+      width: 20%;
+      text-align: center;
+    }
+#gbu-app .rekap-donatur-table th:nth-child(4), #gbu-app .rekap-donatur-table th:nth-child(5) {
+      width: 20%;
+    }
+#gbu-app .rekap-donatur-table td:nth-child(3) {
+      text-align: center;
+    }
+#gbu-app .rekap-rank {
+      width: 28px;
+      height: 28px;
+      margin: auto;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #eef7f2;
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 800;
+    }
+#gbu-app .rekap-top-rank {
+      background: var(--yellow);
+      color: var(--green-dark);
+    }
+#gbu-app .month-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+#gbu-app .month-box {
+      background: white;
+      padding: 10px 13px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+    }
+#gbu-app .month-box label {
+      font-size: 11px;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 4px;
+    }
+#gbu-app .month-box input {
+      border: none;
+      outline: none;
+      font-weight: 700;
+      color: var(--green);
+      background: transparent;
+    }
+#gbu-app .cards {
+      display: grid;
+      grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+#gbu-app .card {
+      background: white;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+#gbu-app .stat-card {
+      position: relative;
+      overflow: hidden;
+    }
+#gbu-app .stat-card::after {
+      content: "";
+      position: absolute;
+      width: 80px;
+      height: 80px;
+      right: -25px;
+      bottom: -25px;
+      border-radius: 50%;
+      background: rgba(7,92,55,.06);
+    }
+#gbu-app .stat-icon {
+      width: 43px;
+      height: 43px;
+      border-radius: 12px;
+      background: #eef7f2;
+      color: var(--green);
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      font-size: 20px;
+      margin-bottom: 13px;
+    }
+#gbu-app .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+#gbu-app .stat-value {
+      color: var(--green);
+      font-size: 23px;
+      font-weight: 800;
+      margin-top: 5px;
+    }
+#gbu-app .dashboard-grid {
+      display: grid;
+      grid-template-columns:
+        2fr 1fr;
+      gap: 18px;
+    }
+#gbu-app .section-card {
+      background: white;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+#gbu-app .section-header {
+      padding: 17px 20px;
+      border-bottom: 1px solid var(--border);
+
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+#gbu-app .section-header h2 {
+      color: var(--green);
+      font-size: 15px;
+    }
+#gbu-app .section-body {
+      padding: 20px;
+    }
+#gbu-app .summary-list {
+      display: grid;
+      gap: 12px;
+    }
+#gbu-app .summary-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px;
+      border-radius: 10px;
+      background: #f7faf8;
+    }
+#gbu-app .summary-item span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+#gbu-app .summary-item strong {
+      color: var(--green);
+      font-size: 13px;
+    }
+#gbu-app .btn {
+      border: none;
+      border-radius: 9px;
+      padding: 10px 14px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+#gbu-app .btn-primary {
+      background: var(--green);
+      color: white;
+    }
+#gbu-app .btn-primary:hover {
+      background: var(--green-dark);
+    }
+#gbu-app .btn-yellow {
+      background: var(--yellow);
+      color: var(--green-dark);
+    }
+#gbu-app .btn-danger {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+#gbu-app .btn-secondary {
+      background: #f3f4f6;
+      color: #374151;
+    }
+#gbu-app .btn-small {
+      padding: 7px 10px;
+      font-size: 11px;
+    }
+#gbu-app .form-card {
+      background: white;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      padding: 22px;
+    }
+#gbu-app .form-grid {
+      display: grid;
+      grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+#gbu-app .form-full {
+      grid-column: 1 / -1;
+    }
+#gbu-app .form-actions {
+      margin-top: 18px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+#gbu-app textarea.input {
+      min-height: 90px;
+      resize: vertical;
+    }
+#gbu-app .table-wrap {
+      overflow-x: auto;
+    }
+#gbu-app table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 650px;
+    }
+#gbu-app th {
+      background: #f7faf8;
+      color: #4b5563;
+      font-size: 11px;
+      text-align: left;
+      padding: 12px 14px;
+      white-space: nowrap;
+    }
+#gbu-app td {
+      border-top: 1px solid var(--border);
+      padding: 12px 14px;
+      font-size: 12px;
+      vertical-align: middle;
+    }
+#gbu-app tr:hover td {
+      background: #fafcfb;
+    }
+#gbu-app .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 35px !important;
+    }
+#gbu-app .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 9px;
+      border-radius: 99px;
+      font-size: 10px;
+      font-weight: 700;
+    }
+#gbu-app .badge-success {
+      background: #dcfce7;
+      color: #166534;
+    }
+#gbu-app .badge-danger {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+#gbu-app .badge-warning {
+      background: transparent;
+      color: #92400e;
+    }
+#gbu-app .badge-info {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+#gbu-app .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+#gbu-app .donatur-autocomplete {
+      position: relative;
+    }
+#gbu-app .donatur-suggestions {
+      display: none;
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 5px);
+      z-index: 2000;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      box-shadow: var(--shadow);
+      max-height: 220px;
+      overflow-y: auto;
+    }
+#gbu-app .donatur-suggestion {
+      width: 100%;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      background: white;
+      padding: 11px 13px;
+      text-align: left;
+      color: var(--text);
+      font-size: 12px;
+    }
+#gbu-app .donatur-suggestion:last-child {
+      border-bottom: none;
+    }
+#gbu-app .donatur-suggestion:hover {
+      background: #f7faf8;
+    }
+#gbu-app .donatur-suggestion strong {
+      display: block;
+      color: var(--green);
+      margin-bottom: 2px;
+    }
+#gbu-app .donatur-suggestion span {
+      color: var(--muted);
+      font-size: 10px;
+    }
+#gbu-app .add-donatur-bar {
+      display: none;
+      margin-top: 7px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #fff8d9;
+      color: #7a6200;
+      font-size: 11px;
+      cursor: pointer;
+      border: 1px solid #f4df86;
+    }
+#gbu-app .add-donatur-bar:hover {
+      background: #fff3c2;
+    }
+#gbu-app .add-donatur-form {
+      display: none;
+      margin-top: 10px;
+      padding: 13px;
+      border-radius: 11px;
+      background: #f7faf8;
+      border: 1px solid var(--border);
+    }
+#gbu-app .calculator-grid {
+      display: grid;
+      grid-template-columns:
+        1fr 1.5fr;
+      gap: 18px;
+    }
+#gbu-app .result-grid {
+      display: grid;
+      grid-template-columns:
+        repeat(2, minmax(0,1fr));
+      gap: 12px;
+    }
+#gbu-app .result-box {
+      background: #f7faf8;
+      border-radius: 12px;
+      padding: 14px;
+    }
+#gbu-app .result-box span {
+      display: block;
+      font-size: 10px;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+#gbu-app .result-box strong {
+      color: var(--green);
+      font-size: 17px;
+    }
+#gbu-app .highlight {
+      background: var(--green);
+      color: white;
+    }
+#gbu-app .highlight span, #gbu-app .highlight strong {
+      color: white;
+    }
+#gbu-app .calculator-note {
+      padding: 12px;
+      border-radius: 10px;
+      background: #fff8d9;
+      color: #7a6200;
+      font-size: 11px;
+      margin-bottom: 15px;
+      line-height: 1.5;
+    }
+#gbu-app .reset-box {
+      margin-top: 18px;
+      padding: 15px;
+      border: 1px solid #fecaca;
+      background: #fff7f7;
+      border-radius: 12px;
+    }
+#gbu-app .reset-box strong {
+      display: block;
+      color: #991b1b;
+      margin-bottom: 5px;
+    }
+#gbu-app .reset-box p {
+      color: #7f1d1d;
+      font-size: 11px;
+      margin-bottom: 10px;
+    }
+#gbu-app #loading {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(255,255,255,.75);
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(2px);
+    }
+#gbu-app .loader-box {
+      background: white;
+      padding: 23px 30px;
+      border-radius: 15px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+#gbu-app .spinner {
+      width: 35px;
+      height: 35px;
+      border: 4px solid #e5e7eb;
+      border-top-color: var(--green);
+      border-radius: 50%;
+      animation: spin .8s linear infinite;
+      margin: 0 auto 12px;
+    }
+@keyframes spin {
+      
+to {
+        transform: rotate(360deg);
+      }
+
+    }
+#gbu-app #gbu-toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 10000;
+
+      min-width: 250px;
+      max-width: 400px;
+
+      padding: 14px 17px;
+      border-radius: 12px;
+
+      background: #111827;
+      color: white;
+
+      box-shadow: var(--shadow);
+
+      transform:
+        translateY(100px);
+
+      opacity: 0;
+      pointer-events: none;
+
+      transition: .25s;
+      font-size: 12px;
+    }
+#gbu-app #gbu-toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+#gbu-app #gbu-toast.success {
+      background: var(--green);
+    }
+#gbu-app #gbu-toast.error {
+      background: var(--danger);
+    }
+#gbu-app .sidebar-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.4);
+      z-index: 900;
+    }
+@media (max-width: 1000px) {
+
+      
+#gbu-app .cards {
+        grid-template-columns:
+          repeat(2, minmax(0,1fr));
+      }
+
+
+      
+#gbu-app .dashboard-grid, #gbu-app .calculator-grid {
+        grid-template-columns: 1fr;
+      }
+
+
+    }
+@media (max-width: 750px) {
+
+      
+#gbu-app .sidebar {
+        transform:
+          translateX(-100%);
+      }
+
+
+      
+#gbu-app .sidebar.open {
+        transform:
+          translateX(0);
+      }
+
+
+      
+#gbu-app .sidebar-overlay.show {
+        display: block;
+      }
+
+
+      
+#gbu-app .main {
+        margin-left: 0;
+        width: 100%;
+      }
+
+
+      
+#gbu-app .mobile-menu {
+        display: block;
+        margin-right: 12px;
+      }
+
+
+      
+#gbu-app .topbar {
+        padding: 0 15px;
+      }
+
+
+      
+#gbu-app .content {
+        padding: 15px;
+      }
+
+
+      
+#gbu-app .page-title h1 {
+        font-size: 17px;
+      }
+
+
+      
+#gbu-app .page-title p {
+        display: none;
+      }
+
+
+      
+#gbu-app .cards {
+        grid-template-columns:
+          repeat(2, minmax(0,1fr));
+        gap: 10px;
+      }
+
+
+      
+#gbu-app .card {
+        padding: 15px;
+      }
+
+
+      
+#gbu-app .stat-value {
+        font-size: 17px;
+      }
+
+
+      
+#gbu-app .stat-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 16px;
+      }
+
+
+      
+#gbu-app .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+
+      
+#gbu-app .form-full {
+        grid-column: auto;
+      }
+
+
+      
+#gbu-app .result-grid {
+        grid-template-columns:
+          repeat(2, minmax(0,1fr));
+      }
+
+
+    }
+@media (max-width: 450px) {
+
+      
+#gbu-app .login-card {
+        padding: 28px 20px;
+      }
+
+
+      
+#gbu-app .cards {
+        grid-template-columns: 1fr 1fr;
+      }
+
+
+      
+#gbu-app .stat-label {
+        font-size: 10px;
+      }
+
+
+      
+#gbu-app .stat-value {
+        font-size: 15px;
+      }
+
+
+      
+#gbu-app .section-body {
+        padding: 14px;
+      }
+
+
+      
+#gbu-app .form-card {
+        padding: 15px;
+      }
+
+
+      
+#gbu-app .result-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+
+
+      
+#gbu-app .result-box {
+        padding: 11px;
+      }
+
+
+      
+#gbu-app .result-box strong {
+        font-size: 14px;
+      }
+
+
+    }
+#gbu-app .login-logo, #gbu-app .brand-icon {
+  background: transparent !important;
+  background-color: transparent !important;
+  overflow: hidden;
+}
+#gbu-app .login-logo img, #gbu-app .brand-icon img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  object-position: center;
+  background: transparent !important;
+}
+#gbu-app #loginPage { display:none !important; }
+#gbu-app.gbu-readonly #page-donatur .toolbar .btn-primary, #gbu-app.gbu-readonly #page-donatur .form-card, #gbu-app.gbu-readonly #page-donasi .toolbar .btn-primary, #gbu-app.gbu-readonly #page-penyaluran .toolbar .btn-primary, #gbu-app.gbu-readonly #page-absen .toolbar .btn-primary, #gbu-app.gbu-readonly #page-pengeluaran .toolbar .btn-primary, #gbu-app.gbu-readonly #page-donasi .form-card, #gbu-app.gbu-readonly #page-penyaluran .form-card, #gbu-app.gbu-readonly #page-absen .form-card, #gbu-app.gbu-readonly #page-pengeluaran form, #gbu-app.gbu-readonly #addDonaturBar, #gbu-app.gbu-readonly #addDonaturForm, #gbu-app.gbu-readonly .btn-danger, #gbu-app.gbu-readonly #page-users .form-card, #gbu-app.gbu-readonly #page-users .btn-primary { display:none !important; }
+#gbu-app #gbuReturnBar {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:#034528;color:#fff;font-size:12px;font-weight:700;position:sticky;top:0;z-index:1000}
+#gbu-app #gbuReturnBar button {border:0;border-radius:9px;padding:8px 12px;background:#f6c900;color:#034528;font-weight:800}
+#gbu-app .donation-chart-card {
+  min-width: 0;
+}
+#gbu-app .donation-chart-box {
+  position: relative;
+  width: 100%;
+  height: 310px;
+}
+#gbu-app .donation-chart-box canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+@media (max-width: 700px) {
+  
+#gbu-app .donation-chart-box {
+    height: 240px;
+  }
+
+}
+#gbu-app .expense-balance-card {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+  margin-bottom:18px;
+}
+#gbu-app .expense-balance-item {
+  background:#f7faf8;
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:15px;
+}
+#gbu-app .expense-balance-item span {
+  display:block;
+  color:var(--muted);
+  font-size:11px;
+  margin-bottom:5px;
+}
+#gbu-app .expense-balance-item strong {
+  color:var(--green);
+  font-size:18px;
+}
+#gbu-app .expense-note {
+  padding:12px 14px;
+  border-radius:11px;
+  background:#fff8d9;
+  color:#7a6200;
+  font-size:11px;
+  line-height:1.5;
+  margin-bottom:16px;
+}
+@media (max-width:700px) {
+  
+#gbu-app .expense-balance-card {
+    grid-template-columns:1fr;
+  }
+
+}
+#gbu-app #page-pengeluaran .expense-balance-item {
+  transition:transform .2s ease, box-shadow .2s ease;
+}
+#gbu-app #page-pengeluaran .expense-balance-item:hover {
+  transform:translateY(-2px);
+  box-shadow:0 10px 24px rgba(13,65,48,.08);
+}
+#gbu-app #page-pengeluaran .table-wrap table tbody tr {
+  transition:background .18s ease;
+}
+#gbu-app #page-pengeluaran .table-wrap table tbody tr:hover {
+  background:#f7fbf9;
+}
+#gbu-app #page-pengeluaran .table-wrap td:nth-child(4) {
+  font-weight:700;
+  color:#07583e;
+}
+@media (max-width:700px) {
+  
+#gbu-app #page-pengeluaran .expense-balance-card {
+    grid-template-columns:1fr 1fr;
+  }
+
+}
+@media (max-width:480px) {
+  
+#gbu-app #page-pengeluaran .expense-balance-card {
+    grid-template-columns:1fr;
+  }
+
+}
+#gbu-app #laporanContent .laporan-table th, #gbu-app #laporanContent .laporan-table td {
+  vertical-align:middle;
+}
+#gbu-app #laporanContent .laporan-table td:nth-child(1) {
+  text-align:center;
+  font-weight:700;
+  color:#71847d;
+}
+#gbu-app #laporanContent .laporan-table td:nth-child(4) {
+  font-weight:700;
+  color:#07583e;
+}
+@media (max-width:650px) {
+  
+#gbu-app #laporanContent .laporan-table {
+    min-width:620px;
+  }
+
+}
+#gbu-app {
+  --ui-green:#0b7a53;
+  --ui-green-2:#10a36f;
+  --ui-green-dark:#07583e;
+  --ui-yellow:#f6c445;
+  --ui-ink:#17352b;
+  --ui-muted:#71847d;
+  --ui-line:rgba(20,76,58,.10);
+  --ui-card:rgba(255,255,255,.94);
+  --ui-shadow:0 18px 50px rgba(13,65,48,.10);
+  --ui-shadow-sm:0 8px 24px rgba(13,65,48,.08);
+  --ui-radius:20px;
+}
+#gbu-app {
+  background:
+    radial-gradient(circle at 8% 0%, rgba(16,163,111,.13), transparent 28%),
+    radial-gradient(circle at 95% 10%, rgba(246,196,69,.12), transparent 25%),
+    linear-gradient(145deg,#f5fbf8 0%,#eef7f3 48%,#f8fbfa 100%) !important;
+  color:var(--ui-ink);
+}
+#gbu-app body:before {
+  content:"";
+  position:fixed; inset:0; pointer-events:none; z-index:-1;
+  background-image:
+    linear-gradient(rgba(11,122,83,.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(11,122,83,.025) 1px,transparent 1px);
+  background-size:34px 34px;
+}
+#gbu-app #loginPage {
+  background:
+    radial-gradient(circle at 15% 20%,rgba(246,196,69,.20),transparent 25%),
+    radial-gradient(circle at 85% 75%,rgba(16,163,111,.24),transparent 32%),
+    linear-gradient(135deg,#063f2d,#087451 52%,#0c9a68) !important;
+}
+#gbu-app #loginPage .login-card, #gbu-app #loginPage .login-container, #gbu-app #loginPage form {
+  border-radius:28px !important;
+}
+#gbu-app #loginPage .login-card {
+  box-shadow:0 30px 90px rgba(0,40,28,.30) !important;
+  border:1px solid rgba(255,255,255,.22) !important;
+  backdrop-filter:blur(20px);
+}
+#gbu-app .sidebar {
+  background:
+    radial-gradient(circle at 90% 8%,rgba(246,196,69,.18),transparent 24%),
+    linear-gradient(180deg,#075b40 0%,#064b38 58%,#043b2d 100%) !important;
+  box-shadow:12px 0 40px rgba(3,54,39,.14) !important;
+}
+#gbu-app .sidebar .logo, #gbu-app .sidebar .brand, #gbu-app .sidebar-header {
+  filter:drop-shadow(0 5px 10px rgba(0,0,0,.12));
+}
+#gbu-app .sidebar a, #gbu-app .sidebar button, #gbu-app .nav-item {
+  border-radius:14px !important;
+  margin:4px 10px !important;
+  transition:all .22s ease !important;
+}
+#gbu-app .sidebar a:hover, #gbu-app .sidebar button:hover, #gbu-app .nav-item:hover {
+  background:rgba(255,255,255,.10) !important;
+  transform:translateX(3px);
+}
+#gbu-app .sidebar a.active, #gbu-app .sidebar button.active, #gbu-app .nav-item.active {
+  background:linear-gradient(90deg,rgba(246,196,69,.98),rgba(246,196,69,.78)) !important;
+  color:#17352b !important;
+  box-shadow:0 9px 24px rgba(0,0,0,.13) !important;
+  font-weight:800 !important;
+}
+#gbu-app .sidebar i, #gbu-app .sidebar svg {
+  filter:drop-shadow(0 2px 3px rgba(0,0,0,.10));
+}
+#gbu-app .main-content, #gbu-app .content, #gbu-app .page-content {
+  scroll-behavior:smooth;
+}
+#gbu-app .topbar {
+  background:rgba(255,255,255,.82) !important;
+  border-bottom:1px solid var(--ui-line) !important;
+  backdrop-filter:blur(18px) saturate(150%);
+  box-shadow:0 5px 22px rgba(20,70,54,.05) !important;
+}
+#gbu-app .topbar h1, #gbu-app .topbar h2 {
+  letter-spacing:-.02em;
+}
+#gbu-app .user-info, #gbu-app .profile, #gbu-app .user-badge {
+  border:1px solid var(--ui-line) !important;
+  background:rgba(255,255,255,.72) !important;
+  border-radius:999px !important;
+  box-shadow:var(--ui-shadow-sm) !important;
+}
+#gbu-app .section-title, #gbu-app .page-title {
+  color:var(--ui-ink) !important;
+  letter-spacing:-.025em;
+}
+#gbu-app .section-title:after, #gbu-app .page-title:after {
+  content:"";
+  display:block;
+  width:48px;height:4px;margin-top:9px;
+  border-radius:99px;
+  background:linear-gradient(90deg,var(--ui-green-2),var(--ui-yellow));
+}
+#gbu-app .card, #gbu-app .dashboard-card, #gbu-app .stat-card, #gbu-app .content-card, #gbu-app .panel, #gbu-app .box {
+  background:var(--ui-card) !important;
+  border:1px solid var(--ui-line) !important;
+  border-radius:var(--ui-radius) !important;
+  box-shadow:var(--ui-shadow-sm) !important;
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease !important;
+}
+#gbu-app .card:hover, #gbu-app .dashboard-card:hover, #gbu-app .stat-card:hover, #gbu-app .content-card:hover, #gbu-app .panel:hover {
+  transform:translateY(-3px);
+  box-shadow:var(--ui-shadow) !important;
+  border-color:rgba(16,163,111,.18) !important;
+}
+#gbu-app .stat-card, #gbu-app .dashboard-card {
+  position:relative;
+  overflow:hidden;
+}
+#gbu-app .stat-card:before, #gbu-app .dashboard-card:before {
+  content:"";
+  position:absolute;right:-42px;top:-48px;
+  width:130px;height:130px;border-radius:50%;
+  background:linear-gradient(135deg,rgba(16,163,111,.14),rgba(246,196,69,.08));
+}
+#gbu-app .stat-card .icon, #gbu-app .dashboard-card .icon {
+  border-radius:15px !important;
+  box-shadow:0 8px 20px rgba(11,122,83,.12);
+}
+#gbu-app button, #gbu-app .btn, #gbu-app input[type="button"], #gbu-app input[type="submit"] {
+  border-radius:12px !important;
+  font-weight:750 !important;
+  transition:transform .18s ease,box-shadow .18s ease,filter .18s ease !important;
+}
+#gbu-app button:hover, #gbu-app .btn:hover, #gbu-app input[type="button"]:hover, #gbu-app input[type="submit"]:hover {
+  transform:translateY(-2px);
+  box-shadow:0 10px 22px rgba(7,88,62,.13) !important;
+}
+#gbu-app button:active, #gbu-app .btn:active {
+  transform:translateY(0) scale(.98);
+}
+#gbu-app .btn-primary, #gbu-app .primary, #gbu-app .btn-success {
+  background:linear-gradient(135deg,var(--ui-green-2),var(--ui-green)) !important;
+  box-shadow:0 9px 22px rgba(11,122,83,.18);
+}
+#gbu-app .btn-warning, #gbu-app .warning {
+  background:linear-gradient(135deg,#ffd968,#f3bd32) !important;
+}
+#gbu-app input, #gbu-app select, #gbu-app textarea {
+  border:1px solid rgba(23,82,62,.13) !important;
+  background:rgba(255,255,255,.86) !important;
+  border-radius:12px !important;
+  min-height:42px;
+  transition:border-color .18s ease,box-shadow .18s ease,background .18s ease !important;
+}
+#gbu-app input:focus, #gbu-app select:focus, #gbu-app textarea:focus {
+  outline:none !important;
+  border-color:rgba(16,163,111,.58) !important;
+  background:#fff !important;
+  box-shadow:0 0 0 4px rgba(16,163,111,.10) !important;
+}
+#gbu-app label {
+  color:#48655b !important;
+  font-weight:700 !important;
+}
+#gbu-app .table-container, #gbu-app .table-wrapper {
+  border:1px solid var(--ui-line) !important;
+  border-radius:16px !important;
+  overflow:auto;
+  background:rgba(255,255,255,.78);
+  box-shadow:var(--ui-shadow-sm);
+}
+#gbu-app table {
+  border-collapse:separate !important;
+  border-spacing:0 !important;
+}
+#gbu-app thead th {
+  background:linear-gradient(180deg,#f1faf6,#e8f5ef) !important;
+  color:#315b4c !important;
+  font-weight:800 !important;
+  border-bottom:1px solid rgba(11,122,83,.12) !important;
+  white-space:nowrap;
+}
+#gbu-app tbody tr {
+  transition:background .15s ease;
+}
+#gbu-app tbody tr:hover {
+  background:rgba(16,163,111,.045) !important;
+}
+#gbu-app tbody td {
+  border-bottom:1px solid rgba(20,76,58,.065) !important;
+}
+#gbu-app .badge, #gbu-app .status, #gbu-app .pill, #gbu-app .tag {
+  border-radius:999px !important;
+  font-weight:800 !important;
+  letter-spacing:.01em;
+}
+#gbu-app .result-box, #gbu-app .calculation-result, #gbu-app .summary-box {
+  border-radius:18px !important;
+  border:1px solid rgba(16,163,111,.13) !important;
+  background:
+    linear-gradient(135deg,rgba(16,163,111,.075),rgba(246,196,69,.07)),
+    rgba(255,255,255,.92) !important;
+  box-shadow:var(--ui-shadow-sm) !important;
+}
+#gbu-app .autocomplete-items, #gbu-app .autocomplete-list {
+  border:1px solid rgba(16,163,111,.14) !important;
+  border-radius:14px !important;
+  box-shadow:0 18px 40px rgba(8,67,48,.14) !important;
+  overflow:hidden;
+}
+#gbu-app .autocomplete-items div, #gbu-app .autocomplete-list div {
+  padding:11px 14px !important;
+  transition:background .15s ease;
+}
+#gbu-app .autocomplete-items div:hover, #gbu-app .autocomplete-list div:hover {
+  background:#eef9f4 !important;
+}
+#gbu-app .modal, #gbu-app .dialog, #gbu-app .popup {
+  border-radius:24px !important;
+  border:1px solid rgba(255,255,255,.75) !important;
+  box-shadow:0 30px 80px rgba(5,48,35,.24) !important;
+  backdrop-filter:blur(18px);
+}
+#gbu-app .toast, #gbu-app .alert, #gbu-app .notification {
+  border-radius:14px !important;
+  box-shadow:0 16px 36px rgba(5,55,39,.16) !important;
+  border:1px solid rgba(255,255,255,.7) !important;
+}
+#gbu-app .loading, #gbu-app .spinner {
+  filter:drop-shadow(0 4px 10px rgba(11,122,83,.18));
+}
+#gbu-app .app-footer {
+  margin:34px 0 8px;
+  padding:18px 20px;
+  text-align:center;
+  color:#72877f;
+  font-size:13px;
+  letter-spacing:.02em;
+}
+#gbu-app .app-footer:before {
+  content:"";
+  display:block;
+  width:72px;height:3px;margin:0 auto 12px;
+  border-radius:99px;
+  background:linear-gradient(90deg,var(--ui-green-2),var(--ui-yellow));
+}
+#gbu-app .app-footer strong {
+  color:var(--ui-green);
+  font-weight:850;
+}
+#gbu-app * {
+  scrollbar-width:thin;
+  scrollbar-color:rgba(11,122,83,.30) transparent;
+}
+#gbu-app *::-webkit-scrollbar {width:8px;height:8px}
+#gbu-app *::-webkit-scrollbar-track {background:transparent}
+#gbu-app *::-webkit-scrollbar-thumb {
+  background:linear-gradient(var(--ui-green-2),var(--ui-green));
+  border-radius:99px;
+}
+@media (max-width:900px) {
+  
+#gbu-app .topbar {
+    box-shadow:0 4px 18px rgba(20,70,54,.07) !important;
+  }
+
+  
+#gbu-app .card, #gbu-app .dashboard-card, #gbu-app .stat-card, #gbu-app .content-card, #gbu-app .panel, #gbu-app .box {
+    border-radius:17px !important;
+  }
+
+}
+@media (max-width:600px) {
+  
+#gbu-app .app-footer {
+    margin-top:24px;
+    padding:16px 12px;
+    font-size:12px;
+  }
+
+  
+#gbu-app button, #gbu-app .btn {
+    min-height:42px;
+  }
+
+  
+#gbu-app input, #gbu-app select, #gbu-app textarea {
+    min-height:44px;
+  }
+
+}
+#gbu-app button:focus-visible, #gbu-app a:focus-visible, #gbu-app input:focus-visible, #gbu-app select:focus-visible, #gbu-app textarea:focus-visible {
+  outline:3px solid rgba(246,196,69,.65) !important;
+  outline-offset:2px;
+}
+#gbu-app .laporan-page {max-width:1200px;margin:0 auto;padding-bottom:30px}
+#gbu-app .laporan-toolbar {display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:18px}
+#gbu-app .laporan-heading {display:flex;align-items:center;gap:13px}
+#gbu-app .laporan-heading-icon {width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#075c37,#0b7548);color:#fff;display:flex;align-items:center;justify-content:center;font-size:21px;box-shadow:0 8px 20px rgba(7,92,55,.18)}
+#gbu-app .laporan-heading h2 {font-size:20px;color:#075c37;line-height:1.2}
+#gbu-app .laporan-heading p {font-size:12px;color:#6b7280;margin-top:4px}
+#gbu-app .laporan-refresh {border:1px solid #d9e7df!important;background:#fff!important;color:#075c37!important;border-radius:11px!important;padding:10px 14px!important;font-weight:700!important}
+#gbu-app .laporan-actions {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#gbu-app .laporan-download {border:0!important;background:linear-gradient(135deg,#075c37,#0b7548)!important;color:#fff!important;border-radius:11px!important;padding:10px 14px!important;font-weight:800!important;box-shadow:0 7px 16px rgba(7,92,55,.16)!important}
+#gbu-app .laporan-download:hover {transform:translateY(-1px);box-shadow:0 9px 20px rgba(7,92,55,.22)!important}
+#gbu-app .laporan-download:disabled {opacity:.65!important;cursor:wait!important;transform:none!important}
+#gbu-app .laporan-filter {background:#fff;border:1px solid #e4eee9;border-radius:16px;padding:17px 18px;box-shadow:0 8px 25px rgba(5,55,39,.06);margin-bottom:18px}
+#gbu-app .laporan-filter-row {display:flex;align-items:flex-end;gap:14px}
+#gbu-app .laporan-filter-group {flex:1}
+#gbu-app .laporan-filter-label {display:block;font-size:11px;font-weight:800;color:#52645d;text-transform:uppercase;letter-spacing:.05em;margin-bottom:7px}
+#gbu-app .laporan-select {height:44px!important;border:1px solid #dbe7e1!important;border-radius:11px!important;background:#fbfdfc!important;font-weight:700!important;color:#173c2c!important}
+#gbu-app .laporan-period {display:flex;align-items:center;justify-content:space-between;gap:20px;background:linear-gradient(135deg,#075c37,#0b7548);color:#fff;border-radius:18px;padding:20px 22px;margin-bottom:18px;box-shadow:0 12px 28px rgba(7,92,55,.18)}
+#gbu-app .laporan-period-label {font-size:11px;opacity:.72;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+#gbu-app .laporan-period-month {font-size:25px;font-weight:850;margin-top:3px;letter-spacing:.01em}
+#gbu-app .laporan-period-save {text-align:right;font-size:11px;color:rgba(255,255,255,.72)}
+#gbu-app .laporan-period-save strong {display:block;color:#fff;font-size:12px;margin-top:4px}
+#gbu-app .laporan-summary {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:13px}
+#gbu-app .laporan-summary.second {grid-template-columns:repeat(2,minmax(0,1fr));max-width:50%;margin-bottom:20px}
+#gbu-app .laporan-stat {position:relative;overflow:hidden;background:#fff;border:1px solid #e5eee9;border-radius:16px;padding:17px 18px;min-height:112px;box-shadow:0 7px 20px rgba(5,55,39,.055)}
+#gbu-app .laporan-stat::after {content:"";position:absolute;width:75px;height:75px;border-radius:50%;right:-27px;bottom:-28px;background:#edf7f1}
+#gbu-app .laporan-stat-icon {width:34px;height:34px;border-radius:10px;background:#edf7f1;color:#087044;display:flex;align-items:center;justify-content:center;font-size:16px;margin-bottom:11px;position:relative;z-index:1}
+#gbu-app .laporan-stat-label {font-size:11px;color:#708079;font-weight:700;position:relative;z-index:1}
+#gbu-app .laporan-stat-value {font-size:20px;font-weight:850;color:#075c37;margin-top:4px;position:relative;z-index:1;white-space:nowrap}
+#gbu-app .laporan-section {background:#fff;border:1px solid #e4eee9;border-radius:18px;box-shadow:0 8px 25px rgba(5,55,39,.055);overflow:hidden}
+#gbu-app .laporan-section-head {display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid #edf2ef}
+#gbu-app .laporan-section-title {font-size:15px;font-weight:850;color:#075c37}
+#gbu-app .laporan-section-sub {font-size:11px;color:#7a8983;margin-top:3px}
+#gbu-app .laporan-table-wrap {overflow-x:auto}
+#gbu-app .laporan-table {width:100%;border-collapse:collapse;min-width:650px}
+#gbu-app .laporan-table th {background:#f3f8f5;color:#50665c;font-size:10px;text-transform:uppercase;letter-spacing:.05em;text-align:left;padding:12px 18px;border-bottom:1px solid #e5eee9}
+#gbu-app .laporan-table td {padding:14px 18px;border-bottom:1px solid #edf2ef;font-size:12px;color:#44544e;vertical-align:middle}
+#gbu-app .laporan-table tbody tr:last-child td {border-bottom:0}
+#gbu-app .laporan-table tbody tr:hover {background:#fbfdfc}
+#gbu-app .laporan-table .expense-name {font-weight:800;color:#183d2e}
+#gbu-app .laporan-table .nominal {text-align:right;font-weight:800;color:#075c37;white-space:nowrap}
+#gbu-app .laporan-total td {background:#f0f8f4;border-top:1px solid #dcebe3;font-size:13px;color:#075c37}
+#gbu-app .laporan-empty {background:#fff;border:1px dashed #cddbd4;border-radius:16px;padding:45px 20px;text-align:center;color:#7a8983}
+#gbu-app .laporan-empty-icon {font-size:32px;margin-bottom:10px}
+#gbu-app .laporan-empty strong {display:block;color:#315548;font-size:14px;margin-bottom:4px}
+@media (max-width:1000px) {
+  
+#gbu-app .laporan-summary {grid-template-columns:repeat(2,minmax(0,1fr))}
+
+  
+#gbu-app .laporan-summary.second {max-width:none}
+
+}
+@media (max-width:600px) {
+  
+#gbu-app .laporan-toolbar {align-items:flex-start}
+
+  
+#gbu-app .laporan-heading-icon {width:40px;height:40px;border-radius:12px;font-size:18px}
+
+  
+#gbu-app .laporan-heading h2 {font-size:17px}
+
+  
+#gbu-app .laporan-refresh {padding:9px 11px!important;font-size:11px!important}
+
+  
+#gbu-app .laporan-actions {width:100%;justify-content:flex-end}
+
+  
+#gbu-app .laporan-download {padding:9px 11px!important;font-size:11px!important}
+
+  
+#gbu-app .laporan-filter {padding:14px}
+
+  
+#gbu-app .laporan-filter-row {display:block}
+
+  
+#gbu-app .laporan-filter-group {width:100%}
+
+  
+#gbu-app .laporan-period {padding:16px;border-radius:15px}
+
+  
+#gbu-app .laporan-period-month {font-size:21px}
+
+  
+#gbu-app .laporan-summary, #gbu-app .laporan-summary.second {grid-template-columns:1fr 1fr;gap:9px}
+
+  
+#gbu-app .laporan-stat {min-height:104px;padding:14px}
+
+  
+#gbu-app .laporan-stat-value {font-size:16px}
+
+  
+#gbu-app .laporan-stat-label {font-size:10px}
+
+  
+#gbu-app .laporan-section-head {padding:15px}
+
+  
+#gbu-app .laporan-table th, #gbu-app .laporan-table td {padding:11px 13px}
+
+}
+@media (max-width:390px) {
+  
+#gbu-app .laporan-summary, #gbu-app .laporan-summary.second {grid-template-columns:1fr}
+
+  
+#gbu-app .laporan-stat {min-height:auto}
+
+}
+#gbu-app <style id="laporan-final-ui">
+.laporan-report-summary {grid-template-columns:repeat(3,minmax(0,1fr)) !important;max-width:none !important;}
+#gbu-app .laporan-distribution-summary {grid-template-columns:repeat(4,minmax(0,1fr)) !important;}
+#gbu-app .laporan-report-summary .laporan-stat-highlight {border:1px solid rgba(246,196,69,.55);background:linear-gradient(145deg,#fffdf4,#fff8df) !important;}
+#gbu-app .laporan-manual-input {margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px 18px;border:1px solid rgba(11,122,83,.12);border-radius:16px;background:linear-gradient(135deg,#f7fcf9,#fff);}
+#gbu-app .laporan-manual-title {font-weight:800;color:#17352b;font-size:13px}
+#gbu-app .laporan-manual-sub {margin-top:4px;color:#71847d;font-size:11px;line-height:1.5;max-width:650px}
+#gbu-app .laporan-manual-control {display:flex;align-items:center;gap:8px;color:#557168;font-size:12px;font-weight:700;white-space:nowrap}
+#gbu-app .laporan-manual-number {width:130px !important;text-align:right;font-weight:800}
+#gbu-app .laporan-section-total {font-size:15px;font-weight:900;color:#07583e;background:#eef7f2;border-radius:12px;padding:9px 12px;white-space:nowrap}
+#gbu-app .laporan-balance-strip {margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:17px 20px;border-radius:18px;background:linear-gradient(135deg,#075c37,#0b7548);color:#fff;box-shadow:0 14px 30px rgba(7,92,55,.15)}
+#gbu-app .laporan-balance-strip span {display:block;font-weight:900;font-size:14px}
+#gbu-app .laporan-balance-strip small {display:block;margin-top:4px;opacity:.78;font-size:10px}
+#gbu-app .laporan-balance-strip strong {font-size:18px;font-weight:900;white-space:nowrap}
+@media (max-width:900px) {#gbu-app .laporan-report-summary, #gbu-app .laporan-distribution-summary {grid-template-columns:repeat(2,minmax(0,1fr)) !important;}}
+@media (max-width:600px) {#gbu-app .laporan-report-summary, #gbu-app .laporan-distribution-summary {grid-template-columns:1fr 1fr !important}
+#gbu-app .laporan-manual-input {align-items:flex-start;flex-direction:column}
+#gbu-app .laporan-manual-control {width:100%}
+#gbu-app .laporan-manual-number {width:100% !important}
+#gbu-app .laporan-section-total {font-size:12px;padding:8px 10px}
+#gbu-app .laporan-balance-strip {padding:15px}
+#gbu-app .laporan-balance-strip strong {font-size:15px}}
+@media (max-width:390px) {#gbu-app .laporan-report-summary, #gbu-app .laporan-distribution-summary {grid-template-columns:1fr !important}}
+@media (max-width: 750px) {
+  
+#gbu-app .dashboard-submenu {
+    margin-left: 30px;
+  }
+
+
+  
+#gbu-app .rekap-donatur-toolbar {
+    align-items: stretch;
+  }
+
+
+  
+#gbu-app .rekap-donatur-info, #gbu-app .rekap-donatur-toolbar .month-box {
+    width: 100%;
+  }
+
+
+  
+#gbu-app .rekap-donatur-toolbar .month-box input {
+    width: 100%;
+  }
+
+
+  
+#gbu-app #dashboardRekapDonaturSection .section-header {
+    padding: 13px 14px;
+  }
+
+
+  
+#gbu-app #dashboardRekapDonaturSection .section-header h2 {
+    font-size: 13px;
+  }
+
+
+  
+#gbu-app .rekap-donatur-table {
+    table-layout: fixed;
+  }
+
+
+  
+#gbu-app .rekap-donatur-table th, #gbu-app .rekap-donatur-table td {
+    padding: 9px 5px;
+    font-size: 10px;
+    line-height: 1.25;
+  }
+
+
+  
+#gbu-app .rekap-donatur-table th:nth-child(1), #gbu-app .rekap-donatur-table td:nth-child(1) {
+    width: 32px;
+  }
+
+
+  
+#gbu-app .rekap-donatur-table th:nth-child(2) {
+    width: 31%;
+  }
+
+
+  
+#gbu-app .rekap-donatur-table th:nth-child(3) {
+    width: 19%;
+  }
+
+
+  
+#gbu-app .rekap-donatur-table th:nth-child(4), #gbu-app .rekap-donatur-table th:nth-child(5) {
+    width: 22%;
+  }
+
+
+  
+#gbu-app .rekap-rank {
+    width: 23px;
+    height: 23px;
+    font-size: 9px;
+  }
+
+
+  
+#gbu-app #dashboardSummarySection .dashboard-grid {
+    gap: 10px;
+  }
+
+
+  
+#gbu-app #dashboardSummarySection .section-header {
+    padding: 13px 14px;
+  }
+
+
+  
+#gbu-app #dashboardSummarySection .section-body {
+    padding: 13px;
+  }
+
+}
+@media (max-width: 450px) {
+  
+#gbu-app #page-dashboard .month-toolbar {
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+
+  
+#gbu-app #page-dashboard .month-toolbar > div:first-child h2 {
+    font-size: 16px !important;
+  }
+
+
+  
+#gbu-app #page-dashboard .month-box {
+    width: 100%;
+  }
+
+
+  
+#gbu-app #page-dashboard .month-box input {
+    width: 100%;
+  }
+
+
+  
+#gbu-app #dashboardRekapDonaturSection .section-header {
+    gap: 6px;
+  }
+
+
+  
+#gbu-app #dashboardRekapDonaturSection .section-header small {
+    font-size: 9px !important;
+  }
+
+
+  
+#gbu-app #dashboardRekapDonaturSection .badge {
+    font-size: 8px;
+    padding: 4px 6px;
+  }
+
+
+  
+#gbu-app .rekap-donatur-table th, #gbu-app .rekap-donatur-table td {
+    padding: 8px 3px;
+    font-size: 9px;
+  }
+
+
+  
+#gbu-app .rekap-donatur-table th:nth-child(2) {
+    width: 30%;
+  }
+
+
+  
+#gbu-app .rekap-donatur-table th:nth-child(3) {
+    width: 20%;
+  }
+
+
+  
+#gbu-app .rekap-donatur-table th:nth-child(4), #gbu-app .rekap-donatur-table th:nth-child(5) {
+    width: 23%;
+  }
+
+}
+#gbu-app .gbu-mobile-nav, #gbu-app .gbu-more-panel {display:none}
+@media (max-width:750px) {
+  
+#gbu-app #gbuReturnBar {padding:8px 10px;font-size:10px;gap:8px}
+
+  
+#gbu-app #gbuReturnBar button {padding:8px 9px;font-size:10px;white-space:nowrap}
+
+  
+#gbu-app .topbar {min-height:58px;padding:0 13px}
+
+  
+#gbu-app .mobile-menu {display:none!important}
+
+  
+#gbu-app .topbar #topUserName {font-size:10px!important;max-width:105px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+  
+#gbu-app .content {padding:12px 11px calc(88px + env(safe-area-inset-bottom))!important}
+
+  
+#gbu-app .page-title h1 {font-size:17px!important}
+
+  
+#gbu-app .cards {gap:9px}
+
+  
+#gbu-app .card {border-radius:14px;padding:12px!important;min-width:0}
+
+  
+#gbu-app .stat-label {font-size:10px;line-height:1.35}
+
+  
+#gbu-app .stat-value {font-size:clamp(14px,4vw,18px)!important;overflow-wrap:anywhere}
+
+  
+#gbu-app .section-card, #gbu-app .form-card {border-radius:14px;margin-bottom:13px}
+
+  
+#gbu-app .section-header {padding:13px!important;gap:8px}
+
+  
+#gbu-app .section-body {padding:12px!important}
+
+  
+#gbu-app .toolbar {gap:8px;flex-wrap:wrap}
+
+  
+#gbu-app .toolbar .btn, #gbu-app .toolbar button {min-height:40px}
+
+  
+#gbu-app input, #gbu-app select, #gbu-app textarea {font-size:16px!important;min-height:42px}
+
+  
+#gbu-app .btn, #gbu-app button {touch-action:manipulation}
+
+  
+#gbu-app .table-wrap {max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+  
+#gbu-app .table-wrap table {min-width:560px}
+
+  
+#gbu-app .gbu-mobile-nav {position:fixed;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));left:0;right:0;bottom:0;z-index:1200;padding:7px 5px calc(7px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #e5e7eb;box-shadow:0 -5px 18px rgba(0,0,0,.08)}
+
+  
+#gbu-app .gbu-nav-item {border:0;background:transparent;color:#64748b;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:48px;padding:3px 1px;border-radius:10px}
+
+  
+#gbu-app .gbu-nav-item span {font-size:19px;line-height:1.15}
+
+  
+#gbu-app .gbu-nav-item small {font-size:9px;font-weight:700;white-space:nowrap}
+
+  
+#gbu-app .gbu-nav-item.active {color:#075c37;background:#eef7f1}
+
+  
+#gbu-app .gbu-more-panel {position:fixed;display:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;left:10px;right:10px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:1199;padding:12px;background:#fff;border:1px solid #e5e7eb;border-radius:16px;box-shadow:0 12px 35px rgba(0,0,0,.18)}
+
+  
+#gbu-app .gbu-more-panel.show {display:grid}
+
+  
+#gbu-app .gbu-more-panel button {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:66px;border:1px solid #edf0ed;border-radius:12px;background:#f8faf8;color:#164b32;font-size:19px;padding:8px 3px}
+
+  
+#gbu-app .gbu-more-panel button span {font-size:10px;font-weight:700;text-align:center}
+
+  
+#gbu-app.gbu-readonly #gbuMoreUsers {display:none}
+
+}
+@media (max-width:390px) {#gbu-app .content {padding-left:9px!important;padding-right:9px!important}
+#gbu-app .card {padding:10px!important}
+#gbu-app .stat-value {font-size:14px!important}}
+</style>
+<script>
+
+function gbuMobileNavigate(page, button){
+  const panel=document.getElementById('gbuMorePanel');
+  if(panel) panel.classList.remove('show');
+  document.querySelectorAll('.gbu-nav-item').forEach(function(el){el.classList.remove('active')});
+  if(button) button.classList.add('active');
+  else {const nav=document.querySelector('[data-gbu-nav="'+page+'"]');if(nav)nav.classList.add('active');}
+  gbuShowPage(page);
+  window.scrollTo({top:0,behavior:'auto'});
+}
+function toggleGbuMore(button){
+  const panel=document.getElementById('gbuMorePanel');
+  if(!panel)return;
+  panel.classList.toggle('show');
+  document.querySelectorAll('.gbu-nav-item').forEach(function(el){el.classList.remove('active')});
+  if(panel.classList.contains('show'))button.classList.add('active');
+}
+
+</script>
+<script id="gbu-api-bridge">
+
+let gbuRun;
+(function(){
+  let successHandler=null, failureHandler=null;
+  const proxy=new Proxy({}, {
+    get:function(_,prop){
+      if(prop==='withSuccessHandler') return function(fn){successHandler=fn;return proxy};
+      if(prop==='withFailureHandler') return function(fn){failureHandler=fn;return proxy};
+      if(typeof prop==='symbol') return undefined;
+      return function(){
+        const args=Array.prototype.slice.call(arguments);
+        const ok=successHandler, bad=failureHandler; successHandler=null; failureHandler=null;
+        api('gbuCall',{method:String(prop),args:args,sessionToken:session&&session.sessionToken})
+          .then(function(result){if(typeof ok==='function')ok(result)})
+          .catch(function(error){if(typeof bad==='function')bad(error);else showToast(error&&error.message?error.message:'Permintaan GBU gagal.','error')});
+        return proxy;
+      };
+    }
+  });
+  gbuRun=proxy;
+})();
+
+</script>
+<script>
+
+
+
+/* ======================================================
+   GLOBAL
+   ====================================================== */
+
+let currentUser = null;
+
+let allDonatur = [];
+
+let allDonasi = [];
+let donasiCurrentPage = 1;
+
+let allPenyaluran = [];
+
+let allAbsen = [];
+
+let lastCalculatorResult = null;
+
+
+const PAGE_INFO = {
+
+  dashboard: {
+    title: 'Dashboard',
+    subtitle: 'Ringkasan sistem donasi'
+  },
+
+  donatur: {
+    title: 'Donatur',
+    subtitle: 'Kelola data donatur'
+  },
+
+  donasi: {
+    title: 'Donasi',
+    subtitle: 'Kelola data donasi'
+  },
+
+  penyaluran: {
+    title: 'Penyaluran',
+    subtitle: 'Kelola penyaluran beras'
+  },
+
+  absen: {
+    title: 'Absen',
+    subtitle: 'Catat kehadiran'
+  },
+
+  monitoring: {
+    title: 'Monitoring Absen',
+    subtitle: 'Rekap kehadiran'
+  },
+
+  kalkulator: {
+    title: 'Kalkulator',
+    subtitle: 'Perhitungan donasi bulanan'
+  },
+
+  pengeluaran: {
+    title: 'Pengeluaran',
+    subtitle: 'Catat dan kelola pengeluaran'
+  },
+
+  laporan: {
+    title: 'Laporan',
+    subtitle: 'Laporan keuangan bulanan'
+  },
+
+  users: {
+    title: 'Manajemen User',
+    subtitle: 'Kelola pengguna sistem'
+  }
+
+};
+
+
+/* ======================================================
+   INIT
+   ====================================================== */
+
+function initGbuModule(){
+  if(window.__gbuInitialized)return;
+  window.__gbuInitialized=true;
+
+
+    const now =
+      new Date();
+
+    const year =
+      now.getFullYear();
+
+    const month =
+      String(
+        now.getMonth() + 1
+      ).padStart(2, '0');
+
+    const currentMonth =
+      year + '-' + month;
+
+    const date =
+      year +
+      '-' +
+      month +
+      '-' +
+      String(
+        now.getDate()
+      ).padStart(2, '0');
+
+
+    document.getElementById(
+      'dashboardMonth'
+    ).value =
+      currentMonth;
+
+    const rekapDonaturMonth =
+      document.getElementById(
+        'rekapDonaturMonth'
+      );
+
+    if (rekapDonaturMonth) {
+      rekapDonaturMonth.value =
+        currentMonth;
+    }
+
+
+    document.getElementById(
+      'salurMonth'
+    ).value =
+      currentMonth;
+
+
+    document.getElementById(
+      'absenMonth'
+    ).value =
+      currentMonth;
+
+
+    document.getElementById(
+      'monitorMonth'
+    ).value =
+      currentMonth;
+
+
+    document.getElementById(
+      'calcBulan'
+    ).value =
+      currentMonth;
+
+
+    const expenseDate =
+      document.getElementById(
+        'pengeluaranTanggal'
+      );
+
+    const expenseMonth =
+      document.getElementById(
+        'pengeluaranMonth'
+      );
+
+    if (expenseDate) {
+      expenseDate.value = date;
+    }
+
+    if (expenseMonth) {
+      expenseMonth.value = currentMonth;
+    }
+
+
+    document.getElementById(
+      'donasiTanggal'
+    ).value =
+      date;
+
+
+    document.getElementById(
+      'salurTanggal'
+    ).value =
+      date;
+
+
+    document.getElementById(
+      'absenTanggal'
+    ).value =
+      date;
+
+
+    // Sesi diteruskan dari Program Jihad; tidak ada login kedua.
+    currentUser = {username:session.username,nama:session.nama,role:session.role,jabatan:session.jabatan,status:session.status,sessionToken:session.sessionToken};
+    document.getElementById('gbuLoggedName').textContent = currentUser.nama || currentUser.username || 'Pengguna';
+    showApp();
+    gbuShowPage('dashboard');
+}
+
+
+
+/* ======================================================
+   LOGIN
+   ====================================================== */
+
+function gbuDoLogin(event) { if (event) event.preventDefault(); showApp(); }
+
+
+/* ======================================================
+   SHOW APP
+   ====================================================== */
+
+function showApp() {
+
+  document.getElementById(
+    'loginPage'
+  ).style.display =
+    'none';
+
+
+  document.getElementById(
+    'appPage'
+  ).style.display =
+    'block';
+
+
+  updateUserUI();
+  document.getElementById('gbu-app').classList.toggle('gbu-readonly', !canManageGbu());
+
+
+  /*
+   * Admin only
+   */
+
+  const userMenu =
+    document.querySelector(
+      '#gbu-app [data-page="users"]'
+    );
+
+
+  if (
+    currentUser &&
+    String(
+      currentUser.role || ''
+    ).toLowerCase() ===
+    'admin'
+  ) {
+
+    userMenu.style.display =
+      'flex';
+
+  } else {
+
+    userMenu.style.display =
+      'none';
+
+  }
+  const mobileUsers = document.getElementById('gbuMoreUsers');
+  if (mobileUsers) mobileUsers.style.display = (currentUser && String(currentUser.role || '').toLowerCase() === 'admin') ? '' : 'none';
+
+
+  loadAllInitialData();
+
+}
+
+
+/* ======================================================
+   USER UI
+   ====================================================== */
+
+function updateUserUI() {
+
+  if (!currentUser) {
+    return;
+  }
+
+
+  const nama =
+    currentUser.nama ||
+    currentUser.username ||
+    'User';
+
+
+  const role =
+    currentUser.role ||
+    'User';
+
+
+  document.getElementById(
+    'sidebarName'
+  ).textContent =
+    nama;
+
+
+  document.getElementById(
+    'sidebarRole'
+  ).textContent =
+    role;
+
+
+  document.getElementById(
+    'topUserName'
+  ).textContent =
+    nama;
+
+
+  document.getElementById(
+    'sidebarAvatar'
+  ).textContent =
+    nama
+      .charAt(0)
+      .toUpperCase();
+
+}
+
+
+/* ======================================================
+   LOGOUT
+   ====================================================== */
+
+function gbuLogout() {
+  showPage('dashboard');
+}
+
+
+
+/* ======================================================
+   NAVIGATION
+   ====================================================== */
+
+function gbuShowPage(
+  page,
+  element
+) {
+
+  /*
+   * Admin protection
+   */
+
+  if (
+    page === 'users' &&
+    (
+      !currentUser ||
+      String(
+        currentUser.role || ''
+      ).toLowerCase() !==
+      'admin'
+    )
+  ) {
+
+    showToast(
+      'Menu hanya untuk Admin.',
+      'error'
+    );
+
+    return;
+
+  }
+
+
+  document
+    .querySelectorAll('#gbu-app .page')
+    .forEach(
+      el =>
+        el.classList.remove(
+          'active'
+        )
+    );
+
+
+  const target =
+    document.getElementById(
+      'gbu-page-' + page
+    );
+
+
+  if (target) {
+
+    target.classList.add(
+      'active'
+    );
+
+  }
+
+
+  document
+    .querySelectorAll('#gbu-app .menu-item')
+    .forEach(
+      el =>
+        el.classList.remove(
+          'active'
+        )
+    );
+
+
+  if (element) {
+
+    element.classList.add(
+      'active'
+    );
+
+  } else {
+
+    const menu =
+      document.querySelector(
+        '#gbu-app [data-page="' +
+        page +
+        '"]'
+      );
+
+    if (menu) {
+      menu.classList.add('active');
+    }
+
+  }
+
+
+  const info =
+    PAGE_INFO[page];
+
+
+  if (info) {
+
+    document.getElementById(
+      'pageTitle'
+    ).textContent =
+      info.title;
+
+    document.getElementById(
+      'pageSubtitle'
+    ).textContent =
+      info.subtitle;
+
+  }
+
+
+  closeSidebar();
+  const mobilePanel = document.getElementById('gbuMorePanel');
+  if (mobilePanel) mobilePanel.classList.remove('show');
+  document.querySelectorAll('.gbu-nav-item').forEach(function(nav) { nav.classList.toggle('active', nav.getAttribute('data-gbu-nav') === page); });
+  const moreButton = document.getElementById('gbuMoreButton');
+  if (moreButton && ['absen','monitoring','kalkulator','pengeluaran','laporan','users'].indexOf(page) !== -1) moreButton.classList.add('active');
+
+
+  /*
+   * Load sesuai halaman
+   */
+
+  if (page === 'dashboard') {
+    loadDashboard();
+  }
+
+  if (page === 'donatur') {
+    loadDonatur();
+  }
+
+  if (page === 'donasi') {
+    loadDonasi();
+  }
+
+  if (page === 'penyaluran') {
+    loadPenyaluran();
+  }
+
+  if (page === 'absen') {
+    loadAbsen();
+  }
+
+  if (page === 'monitoring') {
+    loadMonitoring();
+  }
+
+  if (page === 'kalkulator') {
+    /* Kalkulator sekarang hanya untuk menghitung. */
+  }
+
+  if (page === 'pengeluaran') {
+    loadPengeluaran();
+  }
+
+  if (page === 'laporan') {
+    loadLaporan();
+  }
+
+  if (page === 'users') {
+    loadUsers();
+  }
+
+}
+
+
+/* ======================================================
+   SIDEBAR MOBILE
+   ====================================================== */
+
+function toggleSidebar() {
+
+  document.getElementById(
+    'sidebar'
+  ).classList.toggle(
+    'open'
+  );
+
+
+  document.getElementById(
+    'sidebarOverlay'
+  ).classList.toggle(
+    'show'
+  );
+
+}
+
+
+function closeSidebar() {
+
+  document.getElementById(
+    'sidebar'
+  ).classList.remove(
+    'open'
+  );
+
+
+  document.getElementById(
+    'sidebarOverlay'
+  ).classList.remove(
+    'show'
+  );
+
+}
+
+
+/* ======================================================
+   INITIAL DATA
+   ====================================================== */
+
+function loadAllInitialData() {
+  // Muat ringkasan awal saja. Data Donatur, Donasi, Penyaluran,
+  // dan Absen dimuat saat menu masing-masing dibuka.
+  loadDashboard();
+}
+
+
+/* ======================================================
+   DONATUR
+   ====================================================== */
+
+function loadDonatur() {
+
+  gbuRun
+
+    .withSuccessHandler(
+      function(data) {
+
+        allDonatur =
+          data || [];
+
+        // Render tabel setelah data diterima dari spreadsheet.
+        // Sebelumnya hanya mengisi pilihan dropdown sehingga tabel Donatur tetap kosong.
+        renderDonatur();
+        fillDonaturSelect();
+
+      }
+    )
+
+    .withFailureHandler(
+      handleFailure
+    )
+
+    .getDonatur();
+
+}
+
+
+function renderDonatur() {
+
+  const tbody =
+    document.getElementById(
+      'donaturTable'
+    );
+
+
+  const search =
+    (
+      document.getElementById(
+        'searchDonatur'
+      ).value || ''
+    )
+      .toLowerCase()
+      .trim();
+
+
+  const data =
+    allDonatur.filter(
+      item =>
+        String(
+          item.nama || ''
+        )
+          .toLowerCase()
+          .includes(search)
+    );
+
+
+  if (!data.length) {
+
+    tbody.innerHTML =
+      emptyRow(
+        4,
+        'Belum ada data donatur.'
+      );
+
+    return;
+
+  }
+
+
+  tbody.innerHTML =
+    data.map(
+      item => `
+
+        <tr>
+
+          <td>
+            ${escapeHtml(item.id)}
+          </td>
+
+          <td>
+            <strong>
+              ${escapeHtml(item.nama)}
+            </strong>
+          </td>
+
+          <td>
+            ${escapeHtml(item.alamat || '-')}
+          </td>
+
+          <td>
+            ${escapeHtml(item.tanggalDibuat || '-')}
+          </td>
+
+        </tr>
+
+      `
+    ).join('');
+
+}
+
+
+function showTambahDonatur() {
+
+  document.getElementById(
+    'donaturFormCard'
+  ).style.display =
+    'block';
+
+}
+
+
+function hideTambahDonatur() {
+
+  document.getElementById(
+    'donaturFormCard'
+  ).style.display =
+    'none';
+
+}
+
+
+function submitDonatur(event) {
+
+  event.preventDefault();
+
+
+  const data = {
+
+    nama:
+      document.getElementById(
+        'donaturNama'
+      ).value.trim(),
+
+    alamat:
+      document.getElementById(
+        'donaturAlamat'
+      ).value.trim()
+
+  };
+
+
+  showLoading(
+    'Menyimpan donatur...'
+  );
+
+
+  gbuRun
+
+    .withSuccessHandler(
+      function() {
+
+        hideLoading();
+
+        showToast(
+          'Donatur berhasil disimpan.',
+          'success'
+        );
+
+
+        document.getElementById(
+          'donaturNama'
+        ).value = '';
+
+        document.getElementById(
+          'donaturAlamat'
+        ).value = '';
+
+
+        hideTambahDonatur();
+
+        loadDonatur();
+
+      }
+    )
+
+    .withFailureHandler(
+      handleFailure
+    )
+
+    .tambahDonatur(
+      data
+    );
+
+}
+
+
+/* ======================================================
+   DONASI
+   ====================================================== */
+
+function loadDonasi() {
+
+  gbuRun
+
+    .withSuccessHandler(
+      function(data) {
+
+        allDonasi =
+          data || [];
+
+        donasiCurrentPage = 1;
+        renderDonasi();
+
+      }
+    )
+
+    .withFailureHandler(
+      handleFailure
+    )
+
+    .getDonasi();
+
+}
+
+
+function renderDonasi() {
+
+  const tbody =
+    document.getElementById(
+      'donasiTable'
+    );
+
+  const pagination =
+    document.getElementById(
+      'donasiPagination'
+    );
+
+  const bulan =
+    document.getElementById(
+      'donasiMonth'
+    ).value || '';
+
+  /*
+   * PAGINATION DONASI
+   * 10 data per halaman.
+   * Data terbaru selalu berada di halaman 1 paling atas.
+   * Jika bulan dipilih, hanya donasi pada bulan tersebut
+   * yang ditampilkan.
+   */
+  const perPage = 10;
+
+  let data =
+    allDonasi.filter(
+      item =>
+        !bulan ||
+        String(
+          item.tanggal || ''
+        ).substring(0, 7) === bulan
+    );
+
+  /*
+   * Data terbaru ditampilkan paling atas.
+   * Jika tanggal sama, data yang terakhir masuk
+   * ke sistem ditempatkan lebih atas.
+   */
+  data = data
+    .map(
+      (item, index) => ({
+        item: item,
+        originalIndex: index
+      })
+    )
+    .sort(
+      (a, b) => {
+
+        const dateA =
+          String(
+            a.item.tanggal || ''
+          );
+
+        const dateB =
+          String(
+            b.item.tanggal || ''
+          );
+
+        if (dateA !== dateB) {
+          return dateB.localeCompare(dateA);
+        }
+
+        return b.originalIndex - a.originalIndex;
+
+      }
+    )
+    .map(
+      entry => entry.item
+    );
+
+  const totalData = data.length;
+  const totalPages =
+    Math.max(
+      1,
+      Math.ceil(
+        totalData / perPage
+      )
+    );
+
+  if (donasiCurrentPage > totalPages) {
+    donasiCurrentPage = totalPages;
+  }
+
+  if (donasiCurrentPage < 1) {
+    donasiCurrentPage = 1;
+  }
+
+  if (!data.length) {
+
+    tbody.innerHTML =
+      emptyRow(
+        5,
+        'Belum ada data donasi.'
+      );
+
+    if (pagination) {
+      pagination.innerHTML = '';
+    }
+
+    return;
+
+  }
+
+  const start =
+    (donasiCurrentPage - 1) *
+    perPage;
+
+  const pageData =
+    data.slice(
+      start,
+      start + perPage
+    );
+
+  tbody.innerHTML =
+    pageData.map(
+      item => `
+
+        <tr>
+
+          <td>
+            ${escapeHtml(item.tanggal)}
+          </td>
+
+          <td>
+            <strong>
+              ${escapeHtml(item.nama)}
+            </strong>
+          </td>
+
+          <td>
+            ${formatRupiah(item.uang)}
+          </td>
+
+          <td>
+            ${formatKg(item.beras)}
+          </td>
+
+          <td>
+
+            <button
+              class="btn btn-danger btn-small"
+              onclick="hapusDonasiConfirm('${safeJs(item.id)}')"
+            >
+              Hapus
+            </button>
+
+          </td>
+
+        </tr>
+
+      `
+    ).join('');
+
+  if (pagination) {
+
+    let html = '';
+
+    const buttonStyle =
+      'border:1px solid #d1d5db;background:#fff;color:#075c37;border-radius:8px;padding:7px 11px;cursor:pointer;font-size:12px;min-width:36px;';
+
+    const activeStyle =
+      'border:1px solid #075c37;background:#075c37;color:#fff;border-radius:8px;padding:7px 11px;cursor:pointer;font-size:12px;min-width:36px;';
+
+    const disabledStyle =
+      'border:1px solid #e5e7eb;background:#f3f4f6;color:#9ca3af;border-radius:8px;padding:7px 11px;font-size:12px;min-width:36px;cursor:not-allowed;';
+
+    html += `
+      <button
+        type="button"
+        style="${donasiCurrentPage <= 1 ? disabledStyle : buttonStyle}"
+        ${donasiCurrentPage <= 1 ? 'disabled' : ''}
+        onclick="changeDonasiPage(${donasiCurrentPage - 1})"
+      >
+        ‹
+      </button>
+    `;
+
+    /*
+     * Tampilkan nomor halaman secara ringkas jika halaman banyak.
+     */
+    let pages = [];
+
+    if (totalPages <= 7) {
+      for (let i = 1; i <= totalPages; i++) {
+        pages.push(i);
+      }
+    } else {
+      pages = [1];
+
+      if (donasiCurrentPage > 4) {
+        pages.push('...');
+      }
+
+      const from =
+        Math.max(2, donasiCurrentPage - 1);
+      const to =
+        Math.min(totalPages - 1, donasiCurrentPage + 1);
+
+      for (let i = from; i <= to; i++) {
+        if (!pages.includes(i)) {
+          pages.push(i);
+        }
+      }
+
+      if (donasiCurrentPage < totalPages - 3) {
+        pages.push('...');
+      }
+
+      pages.push(totalPages);
+    }
+
+    pages.forEach(
+      page => {
+
+        if (page === '...') {
+
+          html += `
+            <span style="padding:7px 4px;color:#6b7280;font-size:12px;">…</span>
+          `;
+
+          return;
+
+        }
+
+        html += `
+          <button
+            type="button"
+            style="${page === donasiCurrentPage ? activeStyle : buttonStyle}"
+            onclick="changeDonasiPage(${page})"
+          >
+            ${page}
+          </button>
+        `;
+
+      }
+    );
+
+    html += `
+      <button
+        type="button"
+        style="${donasiCurrentPage >= totalPages ? disabledStyle : buttonStyle}"
+        ${donasiCurrentPage >= totalPages ? 'disabled' : ''}
+        onclick="changeDonasiPage(${donasiCurrentPage + 1})"
+      >
+        ›
+      </button>
+    `;
+
+    html += `
+      <span style="margin-left:6px;color:#6b7280;font-size:12px;">
+        Halaman ${donasiCurrentPage} dari ${totalPages} · ${totalData} donasi
+      </span>
+    `;
+
+    pagination.innerHTML = html;
+
+  }
+
+}
+
+
+function changeDonasiPage(page) {
+
+  donasiCurrentPage =
+    Number(page) || 1;
+
+  renderDonasi();
+
+  const section =
+    document.getElementById('gbu-page-donasi');
+
+  if (section) {
+    section.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start'
+    });
+  }
+
+}
+
+
+function fillDonaturSelect() {
+
+  /*
+   * Menu Donatur sudah dihilangkan.
+   * Data donatur tetap dimuat agar dapat
+   * digunakan oleh pencarian nama di menu Donasi.
+   */
+
+}
+
+
+function searchDonaturAutocomplete() {
+
+  const input =
+    document.getElementById('donasiNama');
+
+  const suggestions =
+    document.getElementById('donaturSuggestions');
+
+  const addBar =
+    document.getElementById('addDonaturBar');
+
+  const value =
+    String(input.value || '').trim().toLowerCase();
+
+  document.getElementById('donasiDonor').value = '';
+
+  if (!value) {
+    suggestions.innerHTML = '';
+    suggestions.style.display = 'none';
+    addBar.style.display = 'none';
+    return;
+  }
+
+  const matches = allDonatur.filter(item =>
+    String(item.nama || '').toLowerCase().includes(value)
+  );
+
+  if (matches.length) {
+    suggestions.innerHTML = matches.slice(0, 8).map(item => `
+      <button
+        type="button"
+        class="donatur-suggestion"
+        onclick="selectDonaturAutocomplete('${safeJs(item.id)}')"
+      >
+        <strong>${escapeHtml(item.nama)}</strong>
+        <span>${escapeHtml(item.alamat || 'Donatur terdaftar')}</span>
+      </button>
+    `).join('');
+
+    suggestions.style.display = 'block';
+  } else {
+    suggestions.innerHTML = '';
+    suggestions.style.display = 'none';
+  }
+
+  addBar.style.display = 'block';
+
+}
+
+
+function selectDonaturAutocomplete(id) {
+
+  const found = allDonatur.find(
+    item => String(item.id) === String(id)
+  );
+
+  if (!found) return;
+
+  document.getElementById('donasiDonor').value = found.id;
+  document.getElementById('donasiNama').value = found.nama;
+
+  document.getElementById('donaturSuggestions').innerHTML = '';
+  document.getElementById('donaturSuggestions').style.display = 'none';
+  document.getElementById('addDonaturBar').style.display = 'none';
+  hideAddDonaturInline();
+
+}
+
+
+function fillDonorName() {
+  /* Dipertahankan agar fungsi lama tetap aman. */
+}
+
+
+function showAddDonaturInline() {
+
+  const form =
+    document.getElementById('addDonaturForm');
+
+  const nama =
+    document.getElementById('newDonaturNama');
+
+  nama.value =
+    document.getElementById('donasiNama').value.trim();
+
+  form.style.display = 'block';
+  nama.focus();
+
+}
+
+
+function hideAddDonaturInline() {
+
+  const form =
+    document.getElementById('addDonaturForm');
+
+  if (form) form.style.display = 'none';
+
+}
+
+
+function saveDonaturFromDonasi() {
+
+  const nama =
+    document.getElementById('newDonaturNama').value.trim();
+
+  const alamat =
+    document.getElementById('newDonaturAlamat').value.trim();
+
+  if (!nama) {
+    showToast('Nama donatur wajib diisi.', 'error');
+    return;
+  }
+
+  showLoading('Menyimpan donatur...');
+
+  gbuRun
+    .withSuccessHandler(function(result) {
+
+      hideLoading();
+
+      const found = result || {};
+
+      allDonatur.push(found);
+
+      document.getElementById('donasiNama').value = found.nama || nama;
+      document.getElementById('donasiDonor').value = found.id || '';
+
+      document.getElementById('newDonaturNama').value = '';
+      document.getElementById('newDonaturAlamat').value = '';
+
+      hideAddDonaturInline();
+
+      document.getElementById('donaturSuggestions').innerHTML = '';
+      document.getElementById('donaturSuggestions').style.display = 'none';
+      document.getElementById('addDonaturBar').style.display = 'none';
+
+      showToast('Donatur berhasil ditambahkan.', 'success');
+
+    })
+    .withFailureHandler(handleFailure)
+    .tambahDonatur({
+      nama: nama,
+      alamat: alamat
+    });
+
+}
+
+
+function showDonasiForm() {
+
+  document.getElementById(
+    'donasiFormCard'
+  ).style.display =
+    'block';
+
+}
+
+
+function hideDonasiForm() {
+
+  document.getElementById(
+    'donasiFormCard'
+  ).style.display =
+    'none';
+
+}
+
+
+function submitDonasi(event) {
+
+  event.preventDefault();
+
+
+  const data = {
+
+    tanggal:
+      document.getElementById(
+        'donasiTanggal'
+      ).value,
+
+    donorId:
+      document.getElementById(
+        'donasiDonor'
+      ).value,
+
+    nama:
+      document.getElementById(
+        'donasiNama'
+      ).value.trim(),
+
+    uang:
+      Number(
+        document.getElementById(
+          'donasiUang'
+        ).value || 0
+      ),
+
+    beras:
+      Number(
+        document.getElementById(
+          'donasiBeras'
+        ).value || 0
+      )
+
+  };
+
+
+  if (
+    data.uang <= 0 &&
+    data.beras <= 0
+  ) {
+
+    showToast(
+      'Isi donasi uang atau beras.',
+      'error'
+    );
+
+    return;
+
+  }
+
+
+  showLoading(
+    'Menyimpan donasi...'
+  );
+
+
+  gbuRun
+
+    .withSuccessHandler(
+      function() {
+
+        hideLoading();
+
+        showToast(
+          'Donasi berhasil disimpan.',
+          'success'
+        );
+
+
+        document.getElementById(
+          'donasiUang'
+        ).value = '';
+
+        document.getElementById(
+          'donasiBeras'
+        ).value = '';
+
+
+        hideDonasiForm();
+
+        loadDonasi();
+
+        loadDashboard();
+
+      }
+    )
+
+    .withFailureHandler(
+      handleFailure
+    )
+
+    .tambahDonasi(
+      data
+    );
+
+}
+
+
+function hapusDonasiConfirm(id) {
+
+  if (
+    !confirm(
+      'Yakin ingin menghapus donasi ini?'
+    )
+  ) {
+
+    return;
+
+  }
+
+
+  showLoading(
+    'Menghapus donasi...'
+  );
+
+
+  gbuRun
+
+    .withSuccessHandler(
+      function() {
+
+        hideLoading();
+
+        showToast(
+          'Donasi berhasil dihapus.',
+          'success'
+        );
+
+        loadDonasi();
+
+        loadDashboard();
+
+      }
+    )
+
+    .withFailureHandler(
+      handleFailure
+    )
+
+    .hapusDonasi(
+      id
+    );
+
+}
+
+
+/* ======================================================
+   PENYALURAN
+   ====================================================== */
+
+function loadPenyaluran() {
+
+  const bulan =
+    document.getElementById(
+      'salurMonth'
+    ).value;
+
+
+  gbuRun
+
+    .withSuccessHandler(
+      function(data) {
+
+        allPenyaluran =
+          data || [];
+
+        renderPenyaluran();
+
+      }
+    )
+
+    .withFailureHandler(
+      handleFailure
+    )
+
+    .getPenyaluran(
+      bulan
+    );
+
+}
+
+
+function renderPenyaluran() {
+
+  const tbody =
+    document.getElementById(
+      'penyaluranTable'
+    );
+
+
+  if (!allPenyaluran.length) {
+
+    tbody.innerHTML =
+      emptyRow(
+        5,
+        'Belum ada data penyaluran.'
+      );
+
+    return;
+
+  }
+
+
+  tbody.innerHTML =
+    allPenyaluran.map(
+      item => `
+
+        <tr>
+
+          <td>
+            ${escapeHtml(item.tanggal)}
+          </td>
+
+          <td>
+            <strong>
+              ${escapeHtml(item.namaPenerima)}
+            </strong>
+          </td>
+
+          <td>
+            ${formatKg(item.kg)}
+          </td>
+
+          <td>
+            <span class="badge badge-info">
+              ${formatNumber(item.bungkus)}
+              bungkus
+            </span>
+          </td>
+
+          <td>
+
+            <button
+              class="btn btn-danger btn-small"
+              onclick="hapusPenyaluranConfirm('${safeJs(item.id)}')"
+            >
+              Hapus
+            </button>
+
+          </td>
+
+        </tr>
+
+      `
+    ).join('');
+
+}
+
+
+function showPenyaluranForm() {
+
+  document.getElementById(
+    'penyaluranFormCard'
+  ).style.display =
+    'block';
+
+}
+
+
+function hidePenyaluranForm() {
+
+  document.getElementById(
+    'penyaluranFormCard'
+  ).style.display =
+    'none';
+
+}
+
+
+function submitPenyaluran(event) {
+
+  event.preventDefault();
+
+
+  const data = {
+
+    tanggal:
+      document.getElementById(
+        'salurTanggal'
+      ).value,
+
+    namaPenerima:
+      document.getElementById(
+        'salurNama'
+      ).value.trim(),
+
+    alamat:
+      document.getElementById(
+        'salurAlamat'
+      ).value.trim(),
+
+    kg:
+      Number(
+        document.getElementById(
+          'salurKg'
+        ).value || 0
+      )
+
+  };
+
+
+  if (data.kg <= 0) {
+
+    showToast(
+      'Jumlah beras harus lebih dari 0 Kg.',
+      'error'
+    );
+
+    return;
+
+  }
+
+
+  showLoading(
+    'Menyimpan penyaluran...'
+  );
+
+
+  gbuRun
+
+    .withSuccessHandler(
+      function(result) {
+
+        hideLoading();
+
+        showToast(
+          'Penyaluran berhasil disimpan.',
+          'success'
+        );
+
+
+        document.getElementById(
+          'salurNama'
+        ).value = '';
+
+        document.getElementById(
+          'salurAlamat'
+        ).value = '';
+
+        document.getElementById(
+          'salurKg'
+        ).value = '';
+
+
+        hidePenyaluranForm();
+
+        loadPenyaluran();
+
+        loadDashboard();
+
+      }
+    )
+
+    .withFailureHandler(
+      handleFailure
+    )
+
+    .tambahPenyaluran(
+      data
+    );
+
+}
+
+
+function hapusPenyaluranConfirm(id) {
+
+  if (
+    !confirm(
+      'Yakin ingin menghapus data penyaluran ini?'
+    )
+  ) {
+
+    return;
+
+  }
+
+
+  showLoading(
+    'Menghapus penyaluran...'
+  );
+
+
+  gbuRun
+
+    .withSuccessHandler(
+      function() {
+
+        hideLoading();
+
+        showToast(
+          'Penyaluran berhasil dihapus.',
+          'success'
+        );
+
+        loadPenyaluran();
+
+        loadDashboard();
+
+      }
+    )
+
+    .withFailureHandler(
+      handleFailure
+    )
+
+    .hapusPenyaluran(
+      id
+    );
+
+}
+
+
+function clearSalurMonth() {
+
+  document.getElementById(
+    'salurMonth'
+  ).value = '';
+
+  loadPenyaluran();
+
+}
+
+
+/* ======================================================
+   ABSEN
+   ====================================================== */
+
+function loadAbsen() {
+
+  const bulan =
+    document.getElementById(
+      'absenMonth'
+    ).value;
+
+
+  gbuRun
+
+    .withSuccessHandler(
+      function(data) {
+
+        allAbsen =
+          data || [];
+
+        renderAbsen();
+
+      }
+    )
+
+    .withFailureHandler(
+      handleFailure
+    )
+
+    .getAbsen(
+      bulan
+    );
+
+}
+
+
+function renderAbsen() {
+
+  const tbody =
+    document.getElementById(
+      'absenTable'
+    );
+
+
+  if (!allAbsen.length) {
+
+    tbody.innerHTML =
+      emptyRow(
+        3,
+        'Belum ada data absen.'
+      );
+
+    return;
+
+  }
+
+
+  tbody.innerHTML =
+    allAbsen.map(
+      item => `
+
+        <tr>
+
+          <td>
+            ${escapeHtml(item.tanggal)}
+          </td>
+
+          <td>
+            <strong>
+              ${escapeHtml(item.nama)}
+            </strong>
+          </td>
+
+          <td>
+
+            <button
+              class="btn btn-danger btn-small"
+              onclick="hapusAbsenConfirm('${safeJs(item.id)}')"
+            >
+              Hapus
+            </button>
+
+          </td>
+
+        </tr>
+
+      `
+    ).join('');
+
+}
+
+
+function showAbsenForm() {
+
+  document.getElementById(
+    'absenFormCard'
+  ).style.display =
+    'block';
+
+}
+
+
+function hideAbsenForm() {
+
+  document.getElementById(
+    'absenFormCard'
+  ).style.display =
+    'none';
+
+}
+
+
+function submitAbsen(event) {
+
+  event.preventDefault();
+
+
+  const data = {
+
+    tanggal:
+      document.getElementById(
+        'absenTanggal'
+      ).value,
+
+    nama:
+      document.getElementById(
+        'absenNama'
+      ).value.trim()
+
+  };
+
+
+  showLoading(
+    'Menyimpan absen...'
+  );
+
+
+  gbuRun
+
+    .withSuccessHandler(
+      function() {
+
+        hideLoading();
+
+        showToast(
+          'Absen berhasil disimpan.',
+          'success'
+        );
+
+
+        document.getElementById(
+          'absenNama'
+        ).value = '';
+
+
+        hideAbsenForm();
+
+        loadAbsen();
+
+      }
+    )
+
+    .withFailureHandler(
+      handleFailure
+    )
+
+    .simpanAbsen(
+      data
+    );
+
+}
+
+
+function hapusAbsenConfirm(id) {
+
+  if (
+    !confirm(
+      'Yakin ingin menghapus data absen ini?'
+    )
+  ) {
+
+    return;
+
+  }
+
+
+  showLoading(
+    'Menghapus absen...'
+  );
+
+
+  gbuRun
+
+    .withSuccessHandler(
+      function() {
+
+        hideLoading();
+
+        showToast(
+          'Data absen berhasil dihapus.',
+          'success'
+        );
+
+        loadAbsen();
+
+      }
+    )
+
+    .withFailureHandler(
+      handleFailure
+    )
+
+    .hapusAbsen(
+      id
+    );
+
+}
+
+
+/* ======================================================
+   MONITORING
+   ====================================================== */
+
+function loadMonitoring() {
+
+  const bulan =
+    document.getElementById(
+      'monitorMonth'
+    ).value;
+
+
+  gbuRun
+
+    .withSuccessHandler(
+      function(data) {
+
+        renderMonitoring(
+          data || []
+        );
+
+      }
+    )
+
+    .withFailureHandler(
+      handleFailure
+    )
+
+    .getMonitoringAbsen(
+      bulan
+    );
+
+}
+
+
+function renderMonitoring(data) {
+
+  const tbody =
+    document.getElementById(
+      'monitorTable'
+    );
+
+
+  if (!data.length) {
+
+    tbody.innerHTML =
+      emptyRow(
+        5,
+        'Belum ada data kehadiran.'
+      );
+
+    return;
+
+  }
+
+
+  tbody.innerHTML =
+    data.map(
+      item => `
+
+        <tr>
+
+          <td>
+            <strong>
+              ${escapeHtml(item.nama)}
+            </strong>
+          </td>
+
+          <td>
+            ${formatNumber(item.jumlahHari)}
+          </td>
+
+          <td>
+            ${formatNumber(item.totalHari)}
+          </td>
+
+          <td>
+            ${formatNumber(item.persen)}%
+          </td>
+
+          <td>
+
+            <span class="badge badge-success">
+              ${escapeHtml(item.status)}
+            </span>
+
+          </td>
+
+        </tr>
+
+      `
+    ).join('');
+
+}
+
+
+function loadPembagianAmil() {
+
+  const bulan =
+    document.getElementById(
+      'monitorMonth'
+    ).value;
+
+
+  const dana =
+    Number(
+      document.getElementById(
+        'amilDana'
+      ).value || 0
+    );
+
+
+  if (!bulan) {
+
+    showToast(
+      'Pilih bulan terlebih dahulu.',
+      'error'
+    );
+
+    return;
+
+  }
+
+
+  gbuRun
+
+    .withSuccessHandler(
+      function(result) {
+
+        renderPembagianAmil(
+          result
+        );
+
+      }
+    )
+
+    .withFailureHandler(
+      handleFailure
+    )
+
+    .getPembagianAmil(
+      bulan,
+      dana
+    );
+
+}
+
+
+function renderPembagianAmil(
+  result
+) {
+
+  document.getElementById(
+    'amilSummary'
+  ).innerHTML = `
+
+    <div class="result-grid">
+
+      <div class="result-box">
+
+        <span>
+          Dana Amil
+        </span>
+
+        <strong>
+          ${formatRupiah(result.danaAmil)}
+        </strong>
+
+      </div>
+
+      <div class="result-box">
+
+        <span>
+          Total Absen
+        </span>
+
+        <strong>
+          ${formatNumber(result.totalAbsen)}
+        </strong>
+
+      </div>
+
+      <div class="result-box">
+
+        <span>
+          Nilai / Absen
+        </span>
+
+        <strong>
+          ${formatRupiah(result.nilaiPerAbsen)}
+        </strong>
+
+      </div>
+
+    </div>
+
+  `;
+
+
+  const tbody =
+    document.getElementById(
+      'amilTable'
+    );
+
+
+  if (
+    !result.data ||
+    !result.data.length
+  ) {
+
+    tbody.innerHTML =
+      emptyRow(
+        4,
+        'Belum ada data absen.'
+      );
+
+    return;
+
+  }
+
+
+  tbody.innerHTML =
+    result.data.map(
+      item => `
+
+        <tr>
+
+          <td>
+            <strong>
+              ${escapeHtml(item.nama)}
+            </strong>
+          </td>
+
+          <td>
+            ${formatNumber(item.jumlahAbsen)}
+          </td>
+
+          <td>
+            ${formatNumber(item.persen)}%
+          </td>
+
+          <td>
+            ${formatRupiah(item.dana)}
+          </td>
+
+        </tr>
+
+      `
+    ).join('');
+
+}
+
+
+/* ======================================================
+   DASHBOARD
+   ====================================================== */
+
+function showDashboardSection(section, element) {
+
+  const summary =
+    document.getElementById(
+      'dashboardSummarySection'
+    );
+
+  const rekap =
+    document.getElementById(
+      'dashboardRekapDonaturSection'
+    );
+
+  if (!summary || !rekap) {
+    return;
+  }
+
+  summary.style.display =
+    section === 'summary'
+      ? 'block'
+      : 'none';
+
+  rekap.style.display =
+    section === 'rekapDonatur'
+      ? 'block'
+      : 'none';
+
+  document
+    .querySelectorAll(
+      '.dashboard-submenu-item'
+    )
+    .forEach(
+      el =>
+        el.classList.remove(
+          'active'
+        )
+    );
+
+  if (element) {
+    element.classList.add('active');
+  }
+
+  if (section === 'summary') {
+    loadDashboard();
+  }
+
+  if (section === 'rekapDonatur') {
+
+    const dashboardMonth =
+      document.getElementById(
+        'dashboardMonth'
+      );
+
+    const rekapMonth =
+      document.getElementById(
+        'rekapDonaturMonth'
+      );
+
+    if (
+      dashboardMonth &&
+      rekapMonth &&
+      dashboardMonth.value
+    ) {
+      rekapMonth.value =
+        dashboardMonth.value;
+    }
+
+    loadRekapDonatur();
+  }
+
+}
+
+
+function loadRekapDonatur() {
+
+  const monthInput =
+    document.getElementById(
+      'rekapDonaturMonth'
+    );
+
+  if (!monthInput) {
+    return;
+  }
+
+  const bulan =
+    monthInput.value;
+
+  if (!bulan) {
+    return;
+  }
+
+  document.getElementById(
+    'rekapDonaturLabel'
+  ).textContent =
+    'Bulan ' + bulan;
+
+  const tbody =
+    document.getElementById(
+      'rekapDonaturTable'
+    );
+
+  tbody.innerHTML =
+    emptyRow(
+      5,
+      'Memuat rekap donatur...'
+    );
+
+  gbuRun
+    .withSuccessHandler(
+      renderRekapDonatur
+    )
+    .withFailureHandler(
+      handleFailure
+    )
+    .getRekapDonatur(
+      bulan
+    );
+
+}
+
+
+function renderRekapDonatur(data) {
+
+  const tbody =
+    document.getElementById(
+      'rekapDonaturTable'
+    );
+
+  const total =
+    document.getElementById(
+      'rekapDonaturTotal'
+    );
+
+  data =
+    Array.isArray(data)
+      ? data
+      : [];
+
+  total.textContent =
+    formatNumber(data.length) +
+    ' Donatur';
+
+  if (!data.length) {
+
+    tbody.innerHTML =
+      emptyRow(
+        5,
+        'Belum ada donasi pada bulan ini.'
+      );
+
+    return;
+  }
+
+  tbody.innerHTML =
+    data.map(
+      (item, index) => {
+
+        const rankClass =
+          index === 0
+            ? 'rekap-rank rekap-top-rank'
+            : 'rekap-rank';
+
+        return `
+          <tr>
+            <td>
+              <span class="${rankClass}">
+                ${index + 1}
+              </span>
+            </td>
+
+            <td>
+              <strong>
+                ${escapeHtml(item.nama)}
+              </strong>
+            </td>
+
+            <td>
+              <span class="badge badge-info">
+                ${formatNumber(item.jumlahDonasi)}x
+              </span>
+            </td>
+
+            <td>
+              ${formatRupiah(item.uang)}
+            </td>
+
+            <td>
+              ${formatKg(item.beras)}
+            </td>
+          </tr>
+        `;
+      }
+    ).join('');
+
+}
+
+
+function loadDashboard() {
+
+  const bulan =
+    document.getElementById(
+      'dashboardMonth'
+    ).value;
+
+
+  if (!bulan) {
+    return;
+  }
+
+
+  document.getElementById(
+    'dashMonthLabel'
+  ).textContent =
+    bulan;
+
+  const rekapDonaturMonth =
+    document.getElementById(
+      'rekapDonaturMonth'
+    );
+
+  if (rekapDonaturMonth) {
+    rekapDonaturMonth.value =
+      bulan;
+  }
+
+  // Grafik dan data riwayat donasi dimuat saat area grafik hampir terlihat.
+  setupLazyDonorChart(bulan);
+
+
+  gbuRun
+
+    .withSuccessHandler(
+      function(data) {
+
+        gbuRenderDashboard(
+          data
+        );
+
+      }
+    )
+
+    .withFailureHandler(
+      handleFailure
+    )
+
+    .getDashboard(
+      bulan
+    );
+
+
+  gbuRun
+
+    .withSuccessHandler(
+      function(data) {
+
+        document.getElementById(
+          'dashJumlahDonasi'
+        ).textContent =
+          formatNumber(
+            data.jumlahDonasi || 0
+          );
+
+      }
+    )
+
+    .withFailureHandler(
+      handleFailure
+    )
+
+    .getDashboardSummary(
+      bulan
+    );
+
+}
+
+
+function gbuRenderDashboard(data) {
+
+  document.getElementById(
+    'dashPemasukan'
+  ).textContent =
+    formatRupiah(
+      data.pemasukan
+    );
+
+
+  document.getElementById(
+    'dashBerasDonasi'
+  ).textContent =
+    formatKg(
+      data.berasDonasi
+    );
+
+
+  document.getElementById(
+    'dashDisalurkan'
+  ).textContent =
+    formatKg(
+      data.totalDisalurkan
+    );
+
+
+  document.getElementById(
+    'dashSaldo'
+  ).textContent =
+    formatRupiah(
+      data.sisaSaldo
+    );
+
+
+  document.getElementById(
+    'dashSummaryBeras'
+  ).textContent =
+    formatKg(
+      data.berasDonasi
+    );
+
+
+  document.getElementById(
+    'dashSummarySalur'
+  ).textContent =
+    formatKg(
+      data.totalDisalurkan
+    );
+
+
+  document.getElementById(
+    'dashBungkus'
+  ).textContent =
+    formatNumber(
+      data.totalBungkus
+    );
+
+}
+
+
+/* ======================================================
+   LAPORAN
+   ====================================================== */
+
+
+/* ======================================================
+   PENGELUARAN
+   ====================================================== */
+
+let allPengeluaran = [];
+
+function loadPengeluaran() {
+
+  gbuRun
+    .withSuccessHandler(function(data) {
+      allPengeluaran = data || [];
+      renderPengeluaran();
+    })
+    .withFailureHandler(handleFailure)
+    .getPengeluaran();
+
+}
+
+function renderPengeluaran() {
+
+  const tbody = document.getElementById('pengeluaranTable');
+  const monthInput = document.getElementById('pengeluaranMonth');
+
+  if (!tbody || !monthInput) return;
+
+  const bulan = monthInput.value || '';
+
+  const data = allPengeluaran
+    .filter(item =>
+      !bulan ||
+      String(item.bulan || '') === bulan
+    )
+    .sort((a, b) => {
+      const dateA = String(a.tanggal || '');
+      const dateB = String(b.tanggal || '');
+      if (dateA !== dateB) {
+        return dateB.localeCompare(dateA);
+      }
+      return String(b.id || '').localeCompare(String(a.id || ''));
+    });
+
+  const targetMonth =
+    bulan ||
+    (
+      document.getElementById('pengeluaranTanggal')?.value || ''
+    ).substring(0, 7);
+
+  updatePengeluaranBalance(targetMonth);
+
+  if (!data.length) {
+    tbody.innerHTML =
+      emptyRow(4, 'Belum ada pengeluaran pada bulan yang dipilih.');
+    return;
+  }
+
+  tbody.innerHTML =
+    data.map((item, index) => `
+      <tr>
+        <td style="font-weight:700;color:#71847d;">${index + 1}</td>
+        <td>${escapeHtml(item.tanggal || '-')}</td>
+        <td><strong>${escapeHtml(item.keterangan || '-')}</strong></td>
+        <td>${formatRupiah(item.nominal || 0)}</td>
+        <td>
+          <button
+            class="btn btn-danger btn-small"
+            onclick="hapusPengeluaranConfirm('${safeJs(item.id)}')"
+          >
+            Hapus
+          </button>
+        </td>
+      </tr>
+    `).join('');
+
+}
+
+function updatePengeluaranBalance(bulan) {
+
+  if (!bulan) return;
+
+  gbuRun
+    .withSuccessHandler(function(data) {
+
+      const elAwal = document.getElementById('expenseSaldoAwal');
+      const elPemasukan = document.getElementById('expensePemasukan');
+      const elSisa = document.getElementById('expenseSisaSaldo');
+
+      if (elAwal) {
+        elAwal.textContent =
+          formatRupiah(Number(data.saldoAwal || 0));
+      }
+
+      if (elPemasukan) {
+        elPemasukan.textContent =
+          formatRupiah(Number(data.pemasukan || 0));
+      }
+
+      const elTotal = document.getElementById('expenseTotal');
+      if (elTotal) {
+        elTotal.textContent =
+          formatRupiah(Number(data.totalPengeluaran || 0));
+      }
+
+      if (elSisa) {
+        elSisa.textContent =
+          formatRupiah(Number(data.sisaSaldo || 0));
+      }
+
+    })
+    .withFailureHandler(handleFailure)
+    .getLaporanKeuangan(bulan);
+
+}
+
+function submitPengeluaran(event) {
+
+  event.preventDefault();
+
+  const data = {
+    tanggal:
+      document.getElementById('pengeluaranTanggal').value,
+    keterangan:
+      document.getElementById('pengeluaranKeterangan').value.trim(),
+    nominal:
+      Number(
+        document.getElementById('pengeluaranNominal').value || 0
+      )
+  };
+
+  if (!data.tanggal) {
+    showToast('Tanggal pengeluaran wajib diisi.', 'error');
+    return;
+  }
+
+  if (data.nominal <= 0) {
+    showToast('Nominal pengeluaran harus lebih dari 0.', 'error');
+    return;
+  }
+
+  if (!data.keterangan) {
+    showToast('Keterangan pengeluaran wajib diisi.', 'error');
+    return;
+  }
+
+  showLoading('Menyimpan pengeluaran...');
+
+  gbuRun
+    .withSuccessHandler(function() {
+
+      hideLoading();
+
+      showToast(
+        'Pengeluaran berhasil disimpan. Sisa dana otomatis diperbarui.',
+        'success'
+      );
+
+      document.getElementById('pengeluaranNominal').value = '';
+      document.getElementById('pengeluaranKeterangan').value = '';
+      document.getElementById('pengeluaranMonth').value =
+        data.tanggal.substring(0, 7);
+
+      loadPengeluaran();
+      loadDashboard();
+
+    })
+    .withFailureHandler(handleFailure)
+    .tambahPengeluaran(data);
+
+}
+
+function hapusPengeluaranConfirm(id) {
+
+  if (!confirm('Yakin ingin menghapus pengeluaran ini?')) {
+    return;
+  }
+
+  showLoading('Menghapus pengeluaran...');
+
+  gbuRun
+    .withSuccessHandler(function() {
+
+      hideLoading();
+
+      showToast(
+        'Pengeluaran berhasil dihapus.',
+        'success'
+      );
+
+      loadPengeluaran();
+      loadDashboard();
+
+    })
+    .withFailureHandler(handleFailure)
+    .hapusPengeluaran(id);
+
+}
+
+let allLaporan = [];
+
+function loadLaporan() {
+
+  const select =
+    document.getElementById('laporanBulan');
+
+  if (!select) {
+    return;
+  }
+
+  gbuRun
+    .withSuccessHandler(function(data) {
+
+      allLaporan =
+        (data || [])
+          .filter(item => item && item.bulan)
+          .sort((a, b) =>
+            String(b.bulan).localeCompare(String(a.bulan))
+          );
+
+      const bulanSebelumnya = select.value;
+
+      select.innerHTML =
+        '<option value="">Pilih bulan</option>' +
+        allLaporan
+          .map(item =>
+            '<option value="' +
+            escapeHtml(item.bulan) +
+            '">' +
+            escapeHtml(item.bulan) +
+            '</option>'
+          )
+          .join('');
+
+      if (bulanSebelumnya &&
+          allLaporan.some(item => item.bulan === bulanSebelumnya)) {
+        select.value = bulanSebelumnya;
+      } else if (allLaporan.length) {
+        select.value = allLaporan[0].bulan;
+      }
+
+      renderLaporanTerpilih();
+    })
+    .withFailureHandler(handleFailure)
+    .getLaporanBulanan('');
+}
+
+function getManualBerasDibeliKey(bulan) { return 'gbu_beras_dibeli_bungkus_' + bulan; }
+function getManualBerasDibeli(bulan) {
+  if (!bulan) return 0;
+  return Math.max(0, Math.floor(Number(localStorage.getItem(getManualBerasDibeliKey(bulan)) || 0)));
+}
+function saveManualBerasDibeli(bulan, value) {
+  if (!bulan) return;
+  localStorage.setItem(getManualBerasDibeliKey(bulan), String(Math.max(0, Math.floor(Number(value || 0)))));
+}
+
+function downloadLaporanPDF() {
+  const select=document.getElementById('laporanBulan');
+  const btn=document.getElementById('laporanDownloadBtn');
+  if (!select || !select.value) { showToast('Pilih bulan laporan terlebih dahulu.','warning'); return; }
+  const bulan=select.value;
+  const laporan=allLaporan.find(item=>item.bulan===bulan);
+  if (!laporan) { showToast('Data laporan untuk bulan tersebut tidak ditemukan.','error'); return; }
+  const input=document.getElementById('laporanBerasDibeli');
+  const berasDibeliBungkus=input ? Math.max(0,Math.floor(Number(input.value||0))) : getManualBerasDibeli(bulan);
+  saveManualBerasDibeli(bulan,berasDibeliBungkus);
+  if(btn){btn.disabled=true;btn.dataset.oldText=btn.innerHTML;btn.innerHTML='⏳ Menyiapkan PDF...';}
+  gbuRun.withSuccessHandler(function(result){
+    if(btn){btn.disabled=false;btn.innerHTML=btn.dataset.oldText||'📄 Download PDF';}
+    if(!result||!result.base64){showToast('PDF gagal dibuat.','error');return;}
+    const chars=atob(result.base64), bytes=new Array(chars.length);
+    for(let i=0;i<chars.length;i++)bytes[i]=chars.charCodeAt(i);
+    const blob=new Blob([new Uint8Array(bytes)],{type:result.mimeType||'application/pdf'});
+    const url=URL.createObjectURL(blob), a=document.createElement('a');
+    a.href=url;a.download=result.fileName||('Laporan_Gerakan_Beras_Umat_'+bulan+'.pdf');document.getElementById('gbu-app').appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(url);},1000);
+    showToast('PDF berhasil dibuat dan diunduh.','success');
+  }).withFailureHandler(function(error){
+    if(btn){btn.disabled=false;btn.innerHTML=btn.dataset.oldText||'📄 Download PDF';}
+    handleFailure(error);
+  }).generateLaporanPDF(bulan,berasDibeliBungkus);
+}
+
+function renderLaporanTerpilih() {
+  const select=document.getElementById('laporanBulan'), container=document.getElementById('laporanContent');
+  if(!select||!container)return;
+  const bulan=select.value;
+  if(!bulan){container.innerHTML='<div class="laporan-empty"><div class="laporan-empty-icon">📋</div><strong>Pilih bulan laporan</strong>Pilih periode untuk melihat ringkasan laporan.</div>';return;}
+  const laporan=allLaporan.find(item=>item.bulan===bulan);
+  if(!laporan){container.innerHTML='<div class="laporan-empty"><div class="laporan-empty-icon">📭</div><strong>Belum ada laporan</strong>Belum ada data laporan untuk bulan '+escapeHtml(bulan)+'.</div>';return;}
+  const daftarPengeluaran=Array.isArray(laporan.pengeluaran)?laporan.pengeluaran:[];
+  const totalPengeluaran=Number(laporan.totalPengeluaran||0);
+  const berasTerkumpulBungkus=Math.floor(Number(laporan.kgDonasi||0)/5);
+  const berasDibeliBungkus=getManualBerasDibeli(bulan);
+  const totalBungkus=berasTerkumpulBungkus+berasDibeliBungkus;
+  const rowsPengeluaran=daftarPengeluaran.length?daftarPengeluaran.map((item,index)=>'<tr><td class="expense-name">'+(index+1)+'</td><td>'+escapeHtml(item.tanggal||'-')+'</td><td>'+escapeHtml(item.keterangan||'-')+'</td><td class="nominal">'+formatRupiah(item.nominal||0)+'</td></tr>').join(''):'<tr><td colspan="4" style="text-align:center;padding:24px;color:#71847d;">Belum ada pengeluaran pada bulan ini.</td></tr>';
+
+  container.innerHTML=`
+    <div class="laporan-period"><div><div class="laporan-period-label">Periode laporan</div><div class="laporan-period-month">${escapeHtml(laporan.bulan)}</div></div><div class="laporan-period-save">Disimpan terakhir <strong>${escapeHtml(laporan.tanggalSimpan||'-')}</strong></div></div>
+
+    <div class="laporan-section"><div class="laporan-section-head"><div><div class="laporan-section-title">1. Total Penghimpunan</div><div class="laporan-section-sub">Ringkasan seluruh donasi yang masuk pada bulan ${escapeHtml(laporan.bulan)}</div></div></div>
+      <div class="laporan-summary laporan-report-summary">
+        <div class="laporan-stat"><div class="laporan-stat-icon">👥</div><div class="laporan-stat-label">Total Donatur</div><div class="laporan-stat-value">${formatNumber(laporan.totalDonatur||0)} orang</div></div>
+        <div class="laporan-stat"><div class="laporan-stat-icon">🌾</div><div class="laporan-stat-label">Beras Terkumpul</div><div class="laporan-stat-value">${formatKg(laporan.kgDonasi||0)}</div></div>
+        <div class="laporan-stat"><div class="laporan-stat-icon">💰</div><div class="laporan-stat-label">Uang Terkumpul</div><div class="laporan-stat-value">${formatRupiah(laporan.pemasukan||0)}</div></div>
+      </div>
+    </div>
+
+    <div class="laporan-section"><div class="laporan-section-head"><div><div class="laporan-section-title">2. Total Penyaluran</div><div class="laporan-section-sub">Ringkasan penerima dan jumlah bungkus beras yang terkumpul + dibeli</div></div></div>
+      <div class="laporan-summary laporan-report-summary laporan-distribution-summary">
+        <div class="laporan-stat"><div class="laporan-stat-icon">🤝</div><div class="laporan-stat-label">Total Penerima Donasi</div><div class="laporan-stat-value">${formatNumber(laporan.totalPenerima||0)} orang</div></div>
+        <div class="laporan-stat"><div class="laporan-stat-icon">🌾</div><div class="laporan-stat-label">Beras Terkumpul</div><div class="laporan-stat-value">${formatNumber(berasTerkumpulBungkus)} bungkus</div></div>
+        <div class="laporan-stat"><div class="laporan-stat-icon">🛒</div><div class="laporan-stat-label">Beras Dibeli (Input Manual)</div><div class="laporan-stat-value">${formatNumber(berasDibeliBungkus)} bungkus</div></div>
+        <div class="laporan-stat laporan-stat-highlight"><div class="laporan-stat-icon">📦</div><div class="laporan-stat-label">Total Bungkus Beras</div><div class="laporan-stat-value">${formatNumber(totalBungkus)} bungkus</div></div>
+      </div>
+      <div class="laporan-manual-input"><div><div class="laporan-manual-title">Input Beras Dibeli</div><div class="laporan-manual-sub">Masukkan jumlah bungkus beras yang dibeli untuk bulan ini. Data ini tidak diambil dari Kalkulator.</div></div><div class="laporan-manual-control"><input type="number" min="0" step="1" id="laporanBerasDibeli" class="input laporan-manual-number" value="${berasDibeliBungkus}" oninput="updateManualBerasDibeli()"><span>bungkus</span></div></div>
+    </div>
+
+    <div class="laporan-section"><div class="laporan-section-head"><div><div class="laporan-section-title">3. Laporan Pengeluaran</div><div class="laporan-section-sub">Semua pengeluaran yang diinput pada bulan ${escapeHtml(laporan.bulan)}</div></div><div class="laporan-section-total">${formatRupiah(totalPengeluaran)}</div></div>
+      <div class="laporan-table-wrap"><table class="laporan-table"><thead><tr><th style="width:55px;">No</th><th>Tanggal</th><th>Keterangan</th><th style="text-align:right;">Nominal</th></tr></thead><tbody>${rowsPengeluaran}<tr class="laporan-total"><td colspan="3"><strong>Total Pengeluaran</strong></td><td class="nominal"><strong>${formatRupiah(totalPengeluaran)}</strong></td></tr></tbody></table></div>
+    </div>
+    <div class="laporan-balance-strip"><div><span>Sisa Saldo</span><small>Saldo awal + uang terkumpul - seluruh pengeluaran</small></div><strong>${formatRupiah(laporan.sisaSaldo||0)}</strong></div>
+  `;
+}
+
+function updateManualBerasDibeli(){
+  const select=document.getElementById('laporanBulan'), input=document.getElementById('laporanBerasDibeli');
+  if(!select||!select.value||!input)return;
+  const value=Math.max(0,Math.floor(Number(input.value||0)));
+  input.value=value;saveManualBerasDibeli(select.value,value);
+  const summary=document.querySelector('#laporanContent .laporan-distribution-summary');
+  if(summary){
+    const stats=summary.querySelectorAll('.laporan-stat');
+    const total=Math.floor(Number((allLaporan.find(x=>x.bulan===select.value)||{}).kgDonasi||0)/5)+value;
+    if(stats[2]) stats[2].querySelector('.laporan-stat-value').textContent=formatNumber(value)+' bungkus';
+    if(stats[3]) stats[3].querySelector('.laporan-stat-value').textContent=formatNumber(total)+' bungkus';
+  }
+}
+
+/* ======================================================
+   KALKULATOR
+   ====================================================== */
+
+function getCalculatorData() {
+
+  return {
+
+    bulan:
+      document.getElementById(
+        'calcBulan'
+      ).value,
+
+    operasional:
+      Number(
+        document.getElementById(
+          'calcOperasional'
+        ).value || 0
+      ),
+
+    keterangan:
+      document.getElementById(
+        'calcKeterangan'
+      ).value.trim(),
+
+    amil:
+      Number(
+        document.getElementById(
+          'calcAmil'
+        ).value || 0
+      ),
+
+    hargaBeras:
+      Number(
+        document.getElementById(
+          'calcHarga'
+        ).value || 0
+      ),
+
+    beratKarung:
+      Number(
+        document.getElementById(
+          'calcBerat'
+        ).value || 0
+      )
+
+  };
+
+}
+
+
+function hitungKalkulator() {
+
+  const data =
+    getCalculatorData();
+
+
+  if (!data.bulan) {
+
+    showToast(
+      'Bulan wajib dipilih.',
+      'error'
+    );
+
+    return;
+
+  }
+
+
+  if (
+    data.hargaBeras <= 0
+  ) {
+
+    showToast(
+      'Harga beras wajib diisi.',
+      'error'
+    );
+
+    return;
+
+  }
+
+
+  if (
+    data.beratKarung <= 0
+  ) {
+
+    showToast(
+      'Berat karung wajib diisi.',
+      'error'
+    );
+
+    return;
+
+  }
+
+
+  showLoading(
+    'Menghitung kalkulator...'
+  );
+
+
+  gbuRun
+
+    .withSuccessHandler(
+      function(result) {
+
+        hideLoading();
+
+        lastCalculatorResult =
+          result;
+
+        renderCalculator(
+          result
+        );
+
+        showToast(
+          'Perhitungan selesai.',
+          'success'
+        );
+
+      }
+    )
+
+    .withFailureHandler(
+      handleFailure
+    )
+
+    .hitungKalkulator(
+      data
+    );
+
+}
+
+
+function renderCalculator(
+  result
+) {
+
+  document.getElementById(
+    'calcStatus'
+  ).textContent =
+    result.bulan;
+
+
+  document.getElementById(
+    'resPemasukan'
+  ).textContent =
+    formatRupiah(
+      result.pemasukan
+    );
+
+
+  document.getElementById(
+    'resSaldoAwal'
+  ).textContent =
+    formatRupiah(
+      result.saldoAwal
+    );
+
+
+  document.getElementById(
+    'resDana'
+  ).textContent =
+    formatRupiah(
+      result.danaTersedia
+    );
+
+
+  document.getElementById(
+    'resDanaBeras'
+  ).textContent =
+    formatRupiah(
+      result.danaBeras
+    );
+
+
+  document.getElementById(
+    'resKarung'
+  ).textContent =
+    formatNumber(
+      result.karung
+    );
+
+
+  document.getElementById(
+    'resKgPembelian'
+  ).textContent =
+    formatKg(
+      result.kgPembelian
+    );
+
+
+  document.getElementById(
+    'resKgDonasi'
+  ).textContent =
+    formatKg(
+      result.kgDonasi
+    );
+
+
+  document.getElementById(
+    'resTotalKg'
+  ).textContent =
+    formatKg(
+      result.totalKg
+    );
+
+
+  document.getElementById(
+    'resBungkus'
+  ).textContent =
+    formatNumber(
+      result.bungkus
+    );
+
+
+  document.getElementById(
+    'resSisaSaldo'
+  ).textContent =
+    formatRupiah(
+      result.sisaSaldo
+    );
+
+
+  const pembagian =
+    result.pembagianAmil;
+
+
+  if (
+    pembagian &&
+    pembagian.data &&
+    pembagian.data.length
+  ) {
+
+    document.getElementById(
+      'calcAmilInfo'
+    ).innerHTML = `
+
+      <div style="margin-bottom:10px;">
+
+        Dana Amil:
+        <strong>
+          ${formatRupiah(pembagian.danaAmil)}
+        </strong>
+
+        &nbsp; | &nbsp;
+
+        Total Absen:
+        <strong>
+          ${formatNumber(pembagian.totalAbsen)}
+        </strong>
+
+        &nbsp; | &nbsp;
+
+        Nilai / Absen:
+        <strong>
+          ${formatRupiah(pembagian.nilaiPerAbsen)}
+        </strong>
+
+      </div>
+
+      <div class="table-wrap">
+
+        <table>
+
+          <thead>
+
+            <tr>
+
+              <th>Nama</th>
+              <th>Absen</th>
+              <th>Persentase</th>
+              <th>Dana</th>
+
+            </tr>
+
+          </thead>
+
+          <tbody>
+
+            ${pembagian.data.map(
+              item => `
+
+                <tr>
+
+                  <td>
+                    ${escapeHtml(item.nama)}
+                  </td>
+
+                  <td>
+                    ${formatNumber(item.jumlahAbsen)}
+                  </td>
+
+                  <td>
+                    ${formatNumber(item.persen)}%
+                  </td>
+
+                  <td>
+                    ${formatRupiah(item.dana)}
+                  </td>
+
+                </tr>
+
+              `
+            ).join('')}
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    `;
+
+  } else {
+
+    document.getElementById(
+      'calcAmilInfo'
+    ).textContent =
+      'Belum ada data pembagian amil.';
+
+  }
+
+}
+
+
+/* ======================================================
+   USERS
+   ====================================================== */
+
+function showUserForm() {
+
+  if (!isAdmin()) {
+
+    showToast(
+      'Hanya Admin yang dapat menambah user.',
+      'error'
+    );
+
+    return;
+
+  }
+
+
+  showToast('Akun dikelola melalui Program Jihad.', 'error');
+  return;
+
+}
+
+
+function hideUserForm() {
+
+  document.getElementById(
+    'userFormCard'
+  ).style.display =
+    'none';
+
+}
+
+
+function submitUser(event) { if(event) event.preventDefault(); showToast('Akun dikelola melalui Program Jihad.', 'error'); }
+
+
+function loadUsers() {
+
+  if (!isAdmin()) {
+    return;
+  }
+
+
+  gbuRun
+
+    .withSuccessHandler(
+      function(data) {
+
+        renderUsers(
+          data || []
+        );
+
+      }
+    )
+
+    .withFailureHandler(
+      handleFailure
+    )
+
+    .getAllUsers();
+
+}
+
+
+function renderUsers(data) {
+
+  const tbody =
+    document.getElementById(
+      'usersTable'
+    );
+
+
+  if (!data.length) {
+
+    tbody.innerHTML =
+      emptyRow(
+        4,
+        'Belum ada user.'
+      );
+
+    return;
+
+  }
+
+
+  tbody.innerHTML =
+    data.map(
+      item => `
+
+        <tr>
+
+          <td>
+            <strong>
+              ${escapeHtml(item.username)}
+            </strong>
+          </td>
+
+          <td>
+            ${escapeHtml(item.nama)}
+          </td>
+
+          <td>
+
+            <span class="badge badge-info">
+              ${escapeHtml(item.role)}
+            </span>
+
+          </td>
+
+          <td>
+
+            <span class="badge ${
+              String(item.status)
+                .toLowerCase() === 'aktif'
+                ? 'badge-success'
+                : 'badge-danger'
+            }">
+
+              ${escapeHtml(item.status)}
+
+            </span>
+
+          </td>
+
+        </tr>
+
+      `
+    ).join('');
+
+}
+
+
+function isAdmin() {
+
+  return (
+    currentUser &&
+    String(
+      currentUser.role || ''
+    ).toLowerCase() ===
+    'admin'
+  );
+
+}
+
+
+/* ======================================================
+   UTILITIES
+   ====================================================== */
+
+function formatRupiah(
+  value
+) {
+
+  const number =
+    Number(value || 0);
+
+
+  return 'Rp' +
+    number.toLocaleString(
+      'id-ID'
+    );
+
+}
+
+
+function formatNumber(
+  value
+) {
+
+  return Number(
+    value || 0
+  ).toLocaleString(
+    'id-ID',
+    {
+      maximumFractionDigits: 2
+    }
+  );
+
+}
+
+
+function formatKg(
+  value
+) {
+
+  return (
+    formatNumber(value) +
+    ' Kg'
+  );
+
+}
+
+
+function emptyRow(
+  colspan,
+  message
+) {
+
+  return `
+
+    <tr>
+
+      <td
+        colspan="${colspan}"
+        class="empty"
+      >
+
+        ${escapeHtml(message)}
+
+      </td>
+
+    </tr>
+
+  `;
+
+}
+
+
+function escapeHtml(
+  value
+) {
+
+  return String(
+    value == null
+      ? ''
+      : value
+  )
+
+    .replace(
+      /&/g,
+      '&amp;'
+    )
+
+    .replace(
+      /</g,
+      '&lt;'
+    )
+
+    .replace(
+      />/g,
+      '&gt;'
+    )
+
+    .replace(
+      /"/g,
+      '&quot;'
+    )
+
+    .replace(
+      /'/g,
+      '&#039;'
+    );
+
+}
+
+
+function safeJs(
+  value
+) {
+
+  return String(
+    value || ''
+  )
+    .replace(
+      /\\/g,
+      '\\\\'
+    )
+    .replace(
+      /'/g,
+      "\\'"
+    );
+
+}
+
+
+function getErrorMessage(
+  err
+) {
+
+  if (!err) {
+
+    return 'Terjadi kesalahan.';
+
+  }
+
+
+  if (
+    typeof err === 'string'
+  ) {
+
+    return err;
+
+  }
+
+
+  return (
+    err.message ||
+    'Terjadi kesalahan pada server.'
+  );
+
+}
+
+
+/* ======================================================
+   LOADING
+   ====================================================== */
+
+function showLoading(
+  text
+) {
+
+  document.getElementById(
+    'loadingText'
+  ).textContent =
+    text ||
+    'Memproses...';
+
+
+  document.getElementById(
+    'loading'
+  ).style.display =
+    'flex';
+
+}
+
+
+function hideLoading() {
+
+  document.getElementById(
+    'loading'
+  ).style.display =
+    'none';
+
+}
+
+
+/* ======================================================
+   FAILURE
+   ====================================================== */
+
+function handleFailure(
+  err
+) {
+
+  hideLoading();
+
+
+  showToast(
+    getErrorMessage(err),
+    'error'
+  );
+
+}
+
+
+/* ======================================================
+   TOAST
+   ====================================================== */
+
+let toastTimer = null;
+
+
+function showToast(
+  message,
+  type
+) {
+
+  const toast =
+    document.getElementById(
+      'gbu-toast'
+    );
+
+
+  toast.textContent =
+    message;
+
+
+  toast.className =
+    'show ' +
+    (
+      type === 'error'
+        ? 'error'
+        : 'success'
+    );
+
+
+  clearTimeout(
+    toastTimer
+  );
+
+
+  toastTimer =
+    setTimeout(
+      function() {
+
+        toast.className =
+          '';
+
+      },
+      3000
+    );
+
+}
+
+
+document.addEventListener('click', function(event) {
+
+  const wrapper = document.querySelector('.donatur-autocomplete');
+
+  if (!wrapper || wrapper.contains(event.target)) return;
+
+  const suggestions = document.getElementById('donaturSuggestions');
+  const addBar = document.getElementById('addDonaturBar');
+
+  if (suggestions) suggestions.style.display = 'none';
+  if (addBar) addBar.style.display = 'none';
+
+});
+
+
+
+</script>
+<script>
+
+/* =====================================================
+   GRAFIK PENERIMAAN / DONASI
+   ===================================================== */
+
+
+
+let grafikPenerimaanDonasi = null;
+
+let chartJsPromise = null;
+function ensureChartJs() {
+  if (window.Chart) return Promise.resolve();
+  if (chartJsPromise) return chartJsPromise;
+  chartJsPromise = new Promise(function(resolve, reject) {
+    const script = document.createElement('script');
+    script.src = 'https://cdn.jsdelivr.net/npm/chart.js';
+    script.async = true;
+    script.onload = resolve;
+    script.onerror = function() {
+      chartJsPromise = null;
+      reject(new Error('Grafik belum dapat dimuat. Periksa koneksi internet.'));
+    };
+    document.head.appendChild(script);
+  });
+  return chartJsPromise;
+}
+
+let donorChartObserver = null;
+let donorChartLoadedFor = '';
+function setupLazyDonorChart(month) {
+  const canvas = document.getElementById('grafikPenerimaanDonasi');
+  if (!canvas || !month) return;
+  const year = String(month).slice(0, 4);
+  if (donorChartLoadedFor === year) return;
+  if (!('IntersectionObserver' in window)) {
+    loadGrafikTotalDonaturPerBulan(month);
+    return;
+  }
+  if (donorChartObserver) donorChartObserver.disconnect();
+  donorChartObserver = new IntersectionObserver(function(entries) {
+    if (entries.some(function(entry) { return entry.isIntersecting; })) {
+      donorChartObserver.disconnect();
+      donorChartObserver = null;
+      donorChartLoadedFor = year;
+      loadGrafikTotalDonaturPerBulan(month);
+    }
+  }, { rootMargin: '180px 0px' });
+  donorChartObserver.observe(canvas);
+}
+
+const namaBulanDonasi = [
+  'Januari',
+  'Februari',
+  'Maret',
+  'April',
+  'Mei',
+  'Juni',
+  'Juli',
+  'Agustus',
+  'September',
+  'Oktober',
+  'November',
+  'Desember'
+];
+
+/*
+ * Grafik memakai DATA RIWAYAT DONASI langsung dari menu Donasi.
+ * Jadi tidak bergantung pada getDashboard() untuk jumlah donatur.
+ *
+ * Satu nama donatur dihitung satu kali dalam satu bulan.
+ * Jika orang yang sama melakukan donasi beberapa kali di bulan
+ * yang sama, tetap dihitung sebagai 1 donatur pada bulan tersebut.
+ */
+function renderGrafikTotalDonatur(rows, tahun) {
+
+  const canvas =
+    document.getElementById(
+      'grafikPenerimaanDonasi'
+    );
+
+  if (!canvas || typeof Chart === 'undefined') {
+    return;
+  }
+
+  const jumlahBulanan =
+    rows.map(function(row) {
+      return Number(
+        row && row.donatur || 0
+      );
+    });
+
+  const totalDonatur =
+    jumlahBulanan.reduce(
+      function(total, jumlah) {
+        return total + jumlah;
+      },
+      0
+    );
+
+  const totalEl =
+    document.getElementById(
+      'donationChartTotal'
+    );
+
+  if (totalEl) {
+    totalEl.textContent =
+      totalDonatur.toLocaleString('id-ID') +
+      ' Donatur';
+  }
+
+  const subtitle =
+    document.getElementById(
+      'donationChartSubtitle'
+    );
+
+  if (subtitle) {
+    subtitle.textContent =
+      'Total donatur per bulan tahun ' +
+      tahun;
+  }
+
+  if (grafikPenerimaanDonasi) {
+    grafikPenerimaanDonasi.destroy();
+  }
+
+  grafikPenerimaanDonasi =
+    new Chart(
+      canvas,
+      {
+        type: 'line',
+
+        data: {
+          labels: namaBulanDonasi,
+
+          datasets: [
+            {
+              label: 'Total Donatur',
+
+              data: jumlahBulanan,
+
+              borderWidth: 3,
+              tension: 0.35,
+              fill: true,
+
+              pointRadius: 4,
+              pointHoverRadius: 6
+            }
+          ]
+        },
+
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+
+          interaction: {
+            intersect: false,
+            mode: 'index'
+          },
+
+          plugins: {
+            legend: {
+              display: true
+            },
+
+            tooltip: {
+              callbacks: {
+                label:
+                  function(context) {
+
+                    return (
+                      Number(
+                        context.raw || 0
+                      ).toLocaleString(
+                        'id-ID'
+                      ) +
+                      ' Donatur'
+                    );
+
+                  }
+              }
+            }
+          },
+
+          scales: {
+            y: {
+              beginAtZero: true,
+
+              ticks: {
+                precision: 0,
+
+                callback:
+                  function(value) {
+
+                    return Number(value)
+                      .toLocaleString(
+                        'id-ID'
+                      );
+
+                  }
+              }
+            },
+
+            x: {
+              grid: {
+                display: false
+              }
+            }
+          }
+        }
+      }
+    );
+}
+
+/*
+ * Ambil semua RIWAYAT DONASI dari fungsi getDonasi()
+ * yang memang sudah dipakai oleh menu Donasi.
+ */
+
+function loadGrafikTotalDonaturPerBulan(bulanTerpilih) {
+
+  if (!bulanTerpilih) {
+    return;
+  }
+
+  const tahun =
+    Number(
+      String(
+        bulanTerpilih
+      ).substring(0, 4)
+    );
+
+  if (!tahun) {
+    return;
+  }
+
+  /*
+   * PENTING:
+   * Ambil seluruh RIWAYAT DONASI dari getDonasi().
+   * Setiap baris riwayat = 1 donasi / 1 donatur.
+   *
+   * Sebelumnya data dibuat Set berdasarkan nama.
+   * Itu yang menyebabkan 44 data riwayat berubah menjadi
+   * hanya 34 karena nama yang sama dihitung satu kali.
+   *
+   * Sekarang TIDAK ADA deduplikasi.
+   * Semua baris donasi dihitung.
+   */
+  gbuRun
+
+    .withSuccessHandler(
+      function(allDonasi) {
+
+        const data =
+          Array.isArray(allDonasi)
+            ? allDonasi
+            : [];
+
+        const hasil = [];
+
+        for (
+          let bulan = 1;
+          bulan <= 12;
+          bulan++
+        ) {
+
+          const bulanText =
+            String(bulan).padStart(2, '0');
+
+          const periode =
+            tahun +
+            '-' +
+            bulanText;
+
+          /*
+           * Filter berdasarkan bulan dari kolom Tanggal
+           * pada riwayat Donasi.
+           */
+          const dataBulan =
+            data.filter(
+              function(item) {
+
+                return String(
+                  item.tanggal || ''
+                ).substring(0, 7) ===
+                periode;
+
+              }
+            );
+
+          /*
+           * JUMLAH SEMUA RIWAYAT DONASI.
+           *
+           * Tidak memakai Set.
+           * Tidak menghapus nama yang sama.
+           */
+          hasil.push({
+            periode: periode,
+            donatur: dataBulan.length
+          });
+
+        }
+
+        ensureChartJs().then(function() {
+          renderGrafikTotalDonatur(hasil, tahun);
+        }).catch(function(error) {
+          const subtitle = document.getElementById('donationChartSubtitle');
+          if (subtitle) subtitle.textContent = error.message || 'Grafik belum dapat dimuat.';
+        });
+
+      }
+    )
+
+    .withFailureHandler(
+      function(error) {
+
+        console.error(
+          'Gagal mengambil riwayat donasi:',
+          error
+        );
+
+        renderGrafikTotalDonatur(
+          namaBulanDonasi.map(
+            function(_, index) {
+
+              return {
+                periode:
+                  tahun +
+                  '-' +
+                  String(
+                    index + 1
+                  ).padStart(2, '0'),
+
+                donatur: 0
+              };
+
+            }
+          ),
+          tahun
+        );
+
+      }
+    )
+
+    .getDonasi();
+}
+
+
+</script>
+
 <section id="page-profile" class="page"><div class="page-head"><div><div class="eyebrow">AKUN PERSONAL</div><h1>Profil saya.</h1><p>Kelola informasi pribadi dan keamanan akun.</p></div></div><div class="profile-grid"><div class="panel profile-card"><div id="profileAvatar" class="profile-big">PJ</div><h3 id="profileName">-</h3><p id="profileRole">-</p><span id="profileJabatan" class="pill">-</span><div style="margin-top:20px"><button class="btn light" onclick="document.getElementById('photoInput').click()">Ganti foto</button><input id="photoInput" type="file" accept="image/*" class="hidden" onchange="uploadProfilePhoto(event)"></div></div><div class="panel"><div class="panel-head"><h3>Informasi anggota</h3></div><div class="form-grid"><div class="form-group"><label>Nama lengkap</label><input id="pNama" class="field"></div><div class="form-group"><label>Email</label><input id="pEmail" class="field" type="email"></div><div class="form-group"><label>NPA</label><input id="pNpa" class="field"></div><div class="form-group"><label>WhatsApp</label><input id="pWa" class="field"></div><div class="form-group"><label>Pendidikan</label><input id="pPendidikan" class="field"></div><div class="form-group"><label>Pekerjaan</label><input id="pPekerjaan" class="field"></div><div class="form-group full"><label>Alamat</label><textarea id="pAlamat" class="field"></textarea></div></div><div class="modal-actions"><button class="btn light" onclick="openPasswordModal()">Ubah password</button><button class="btn" onclick="saveProfile()">Simpan perubahan</button></div></div></div></section>
 <section id="page-developer" class="page">
  <div class="page-head"><div><div class="eyebrow">PENGELOLA APLIKASI</div><h1>Developer dashboard.</h1><p>Pantau penggunaan aplikasi dan aktivitas anggota.</p></div><button class="btn light" onclick="loadDeveloperDashboard()">↻ Perbarui</button></div>
@@ -243,11 +7247,9 @@ function logMenuActivity(name){
 }
 function showPage(name){
  if(name==='developer'&&!isDeveloper()){toast('Menu ini khusus Developer.');return}
- // GBU dibuka sebagai halaman penuh, bukan iframe di dalam Program Jihad.
- if(name==='gbu'){toggleMobileMore(false);logMenuActivity('gbu');openGbuFullPage();return}
  toggleMobileMore(false);
  document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id==='page-'+name));
- const morePages=['anggota','dokumen','pedoman','quran','suratmasuk','suratkeluar','profile','developer'];
+ const morePages=['anggota','dokumen','pedoman','quran','suratmasuk','suratkeluar','profile','developer','gbu'];
  document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===name||(morePages.includes(name)&&x.dataset.page==='dokumen')));
  $('mobileMoreButton')?.classList.toggle('active',morePages.includes(name)||name==='gbu');
  $('crumbTitle').textContent=({dashboard:'Ringkasan',program:'Program Kerja',timeline:'Timeline',report:'Laporan',anggota:'Data Anggota',dokumen:'Dokumen Organisasi',pedoman:'Pedoman Organisasi',quran:'Al-Qur’an Digital',suratmasuk:'Surat Masuk',suratkeluar:'Surat Keluar',profile:'Profil Saya',developer:'Developer Dashboard',gbu:'Gerakan Beras Umat'})[name]||name;
@@ -259,21 +7261,11 @@ function showPage(name){
  if(name==='quran'&&!quranSurahs.length)loadQuranIndex();
  if(name==='profile')loadProfile();
  if(name==='developer')loadDeveloperDashboard();
- if(name==='gbu')loadGbuModule();
+ if(name==='gbu'){if(!window.__gbuInitialized)initGbuModule();else gbuShowPage('dashboard');}
+ document.querySelector('.bottom-nav')?.classList.toggle('hidden',name==='gbu');
  window.scrollTo({top:0,behavior:'instant'});
 }
 
-async function openGbuFullPage(){
- if(!session||!session.sessionToken){toast('Silakan login kembali.');return}
- try{
-  const launch=await api('gbuLaunch',{sessionToken:session.sessionToken});
-  const returnUrl=window.location.origin+window.location.pathname+window.location.search;
-  const target=API_URL+'?view=gbu&launchToken='+encodeURIComponent(launch.launchToken)+'&returnUrl='+encodeURIComponent(returnUrl);
-  window.location.assign(target);
- }catch(e){toast(e.message||'Menu GBU gagal dibuka.')}
-}
-// Kompatibilitas jika ada tombol muat ulang lama yang masih memanggil nama ini.
-function reloadGbuModule(){openGbuFullPage()}
 
 async function refreshAll(){await Promise.allSettled([loadPrograms(),loadProfile()]);renderDashboard()}
 async function loadPrograms(){try{const months=await api('bulan',{sessionToken:session.sessionToken});const ms=Array.isArray(months)?months:[];const sel=$('monthSelect'),old=sel.value;sel.innerHTML='<option value="">Semua periode</option>'+ms.map(m=>`<option value="${esc(m)}">${esc(m)}</option>`).join('');if(old)sel.value=old;programs=await api('program',{bulan:sel.value,username:session.username,sessionToken:session.sessionToken})||[];renderPrograms();renderDashboard()}catch(e){$('programList').innerHTML=`<div class="empty">${esc(e.message)}</div>`}}
