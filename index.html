@@ -243,6 +243,8 @@ function logMenuActivity(name){
 }
 function showPage(name){
  if(name==='developer'&&!isDeveloper()){toast('Menu ini khusus Developer.');return}
+ // GBU dibuka sebagai halaman penuh, bukan iframe di dalam Program Jihad.
+ if(name==='gbu'){toggleMobileMore(false);logMenuActivity('gbu');openGbuFullPage();return}
  toggleMobileMore(false);
  document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id==='page-'+name));
  const morePages=['anggota','dokumen','pedoman','quran','suratmasuk','suratkeluar','profile','developer'];
@@ -261,20 +263,17 @@ function showPage(name){
  window.scrollTo({top:0,behavior:'instant'});
 }
 
-async function loadGbuModule(){
+async function openGbuFullPage(){
  if(!session||!session.sessionToken){toast('Silakan login kembali.');return}
- const frame=$('gbuFrame');if(!frame)return;
- if(frame.dataset.pjSessionToken===session.sessionToken&&frame.src&&frame.src!=='about:blank')return;
- frame.dataset.pjSessionToken=session.sessionToken;
- frame.src='about:blank';
  try{
   const launch=await api('gbuLaunch',{sessionToken:session.sessionToken});
-  if(!session||frame.dataset.pjSessionToken!==session.sessionToken)return;
-  frame.src=API_URL+'?view=gbu&launchToken='+encodeURIComponent(launch.launchToken);
- }catch(e){frame.src='about:blank';toast(e.message||'Menu GBU gagal dibuka.')}
+  const returnUrl=window.location.origin+window.location.pathname+window.location.search;
+  const target=API_URL+'?view=gbu&launchToken='+encodeURIComponent(launch.launchToken)+'&returnUrl='+encodeURIComponent(returnUrl);
+  window.location.assign(target);
+ }catch(e){toast(e.message||'Menu GBU gagal dibuka.')}
 }
-function reloadGbuModule(){const frame=$('gbuFrame');if(!frame)return;delete frame.dataset.pjSessionToken;frame.src='about:blank';setTimeout(loadGbuModule,50)}
-window.addEventListener('message',function(event){if(event&&event.data&&event.data.type==='GBU_RETURN_TO_PROGRAM_JIHAD'){showPage('dashboard')}});
+// Kompatibilitas jika ada tombol muat ulang lama yang masih memanggil nama ini.
+function reloadGbuModule(){openGbuFullPage()}
 
 async function refreshAll(){await Promise.allSettled([loadPrograms(),loadProfile()]);renderDashboard()}
 async function loadPrograms(){try{const months=await api('bulan',{sessionToken:session.sessionToken});const ms=Array.isArray(months)?months:[];const sel=$('monthSelect'),old=sel.value;sel.innerHTML='<option value="">Semua periode</option>'+ms.map(m=>`<option value="${esc(m)}">${esc(m)}</option>`).join('');if(old)sel.value=old;programs=await api('program',{bulan:sel.value,username:session.username,sessionToken:session.sessionToken})||[];renderPrograms();renderDashboard()}catch(e){$('programList').innerHTML=`<div class="empty">${esc(e.message)}</div>`}}
