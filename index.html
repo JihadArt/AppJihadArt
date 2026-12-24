@@ -3465,7 +3465,9 @@ function initGbuModule(){
 
     // Sesi diteruskan dari Program Jihad; tidak ada login kedua.
     currentUser = {username:session.username,nama:session.nama,role:session.role,jabatan:session.jabatan,status:session.status,sessionToken:session.sessionToken};
-    document.getElementById('gbuLoggedName').textContent = currentUser.nama || currentUser.username || 'Pengguna';
+    // Nama pengguna ditampilkan pada elemen topUserName milik modul GBU.
+    const gbuNameEl = document.getElementById('topUserName');
+    if (gbuNameEl) gbuNameEl.textContent = currentUser.nama || currentUser.username || 'Pengguna';
     showApp();
     gbuShowPage('dashboard');
 }
