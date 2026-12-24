@@ -157,9 +157,6 @@ body:not(.login-mode) #loginScreen{display:none!important}
 #page-gbu #gbu-module-host{width:100%;min-width:0}
 #page-gbu #gbu-app{border-radius:18px;overflow:hidden}
 @media(max-width:700px){#page-gbu .gbu-host-head{align-items:flex-start}#page-gbu #gbu-app{border-radius:12px;min-height:calc(100dvh - 160px)}}
-
-#gbu-app.gbu-readonly #gbu-page-donatur .toolbar .btn-primary,
-#gbu-app.gbu-readonly #gbu-page-donatur #donaturFormCard { display:none !important; }
 </style>
 </head>
 <body class="login-mode">
@@ -516,7 +513,6 @@ body:not(.login-mode) #loginScreen{display:none!important}
 </div>
 </div>
 </div>
-</div></section>
 </div>
 <!-- =================================================
                REKAP DONATUR
@@ -560,53 +556,11 @@ body:not(.login-mode) #loginScreen{display:none!important}
 </div>
 </div>
 </div>
+</section>
+</div>
 <!-- =================================================
              DONASI
              ================================================= -->
-<!-- =================================================
-             DONATUR
-             ================================================= -->
-<section class="page" id="gbu-page-donatur">
-  <div class="toolbar">
-    <div>
-      <h2 style="color:#075c37;font-size:18px;">Data Donatur</h2>
-      <p style="color:#6b7280;font-size:12px;margin-top:4px;">Daftar donatur Gerakan Beras Umat</p>
-    </div>
-    <button class="btn btn-primary" type="button" onclick="showTambahDonatur()">+ Tambah Donatur</button>
-  </div>
-  <div class="form-card" id="donaturFormCard" style="display:none;margin-bottom:18px;">
-    <h3 style="color:#075c37;font-size:15px;margin-bottom:17px;">Tambah Donatur</h3>
-    <form onsubmit="submitDonatur(event)">
-      <div class="form-grid">
-        <div class="form-group">
-          <label for="donaturNama">Nama Donatur</label>
-          <input class="input" id="donaturNama" required placeholder="Masukkan nama donatur" />
-        </div>
-        <div class="form-group">
-          <label for="donaturAlamat">Alamat</label>
-          <input class="input" id="donaturAlamat" placeholder="Masukkan alamat (opsional)" />
-        </div>
-      </div>
-      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px;">
-        <button class="btn btn-secondary" type="button" onclick="hideTambahDonatur()">Batal</button>
-        <button class="btn btn-primary" type="submit">Simpan Donatur</button>
-      </div>
-    </form>
-  </div>
-  <div class="section-card">
-    <div class="section-header">
-      <h2>Daftar Donatur</h2>
-      <input class="input" id="searchDonatur" type="search" placeholder="Cari nama donatur..." oninput="renderDonatur()" style="max-width:260px;" />
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>ID</th><th>Nama Donatur</th><th>Alamat</th><th>Tanggal Terdaftar</th></tr></thead>
-        <tbody id="donaturTable"><tr><td class="empty" colspan="4">Memuat data donatur...</td></tr></tbody>
-      </table>
-    </div>
-  </div>
-</section>
-
 <section class="page" id="gbu-page-donasi">
 <div class="toolbar">
 <div>
@@ -3284,6 +3238,20 @@ to {
 function gbuMobileNavigate(page, button){
   const panel=document.getElementById('gbuMorePanel');
   if(panel) panel.classList.remove('show');
+
+  // Tab Donatur di navigasi HP membuka Rekap Donatur pada Dashboard,
+  // bukan halaman daftar/CRUD Donatur.
+  if(page === 'donatur'){
+    gbuShowPage('dashboard');
+    const rekapButton=document.querySelector('#dashboardSubmenu .dashboard-submenu-item[onclick*="rekapDonatur"]');
+    showDashboardSection('rekapDonatur', rekapButton);
+    document.querySelectorAll('.gbu-nav-item').forEach(function(el){el.classList.remove('active')});
+    const donorNav=button || document.querySelector('[data-gbu-nav="donatur"]');
+    if(donorNav) donorNav.classList.add('active');
+    window.scrollTo({top:0,behavior:'auto'});
+    return;
+  }
+
   document.querySelectorAll('.gbu-nav-item').forEach(function(el){el.classList.remove('active')});
   if(button) button.classList.add('active');
   else {const nav=document.querySelector('[data-gbu-nav="'+page+'"]');if(nav)nav.classList.add('active');}
