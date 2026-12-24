@@ -3482,6 +3482,17 @@ function gbuDoLogin(event) { if (event) event.preventDefault(); showApp(); }
 
 
 /* ======================================================
+   HAK AKSES GBU
+   Admin dan PIC Bidang Sosial dapat mengelola data.
+   Anggota/PIC bidang lain hanya dapat melihat data.
+   ====================================================== */
+function canManageGbu() {
+  const role = String(currentUser && currentUser.role || '').trim().toLowerCase();
+  const jabatan = String(currentUser && currentUser.jabatan || '').trim().toLowerCase().replace(/\s+/g, ' ');
+  return role === 'admin' || (role === 'pic' && jabatan === 'bidang sosial');
+}
+
+/* ======================================================
    SHOW APP
    ====================================================== */
 
